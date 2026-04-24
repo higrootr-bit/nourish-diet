@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0f3d2e" />
+<title>Nourish — 15-Day Tamil Diet Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f3ede1;
+    --bg-alt: #ebe3d3;
+    --card: #f8f3e8;
+    --ink: #1f2a24;
+    --ink-soft: #4b564f;
+    --ink-mute: #6f7a72;
+    --accent: #0f3d2e;
+    --accent-hover: #0a2c21;
+    --accent-soft: #dfe7e0;
+    --accent-2: #c96f3f;
+    --badge: #d7e56a;
+    --border: #e0d6c2;
+    --border-soft: #eadfc9;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.06);
+    --shadow-lg: 0 20px 40px rgba(0,0,0,0.08);
+    --radius: 14px;
+    --radius-lg: 18px;
+    --max-w: 1280px;
+    --safe-bottom: env(safe-area-inset-bottom, 0);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg); color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ========== SCROLL PROGRESS ========== */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; z-index: 100;
+    background: var(--accent); width: 0%;
+    transition: width .1s linear;
+  }
+
+  /* ========== SCROLL REVEAL ========== */
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal.d1 { transition-delay: .08s; }
+  .reveal.d2 { transition-delay: .16s; }
+  .reveal.d3 { transition-delay: .24s; }
+
+  /* ========== NAV ========== */
+  nav.top {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px;
+    background: rgba(243, 237, 225, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  nav.top.scrolled { border-color: var(--border); }
+  nav .logo {
+    font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500;
+    color: var(--accent); letter-spacing: -0.01em;
+  }
+  nav .links { display: none; gap: 26px; font-size: 13px; font-weight: 500; }
+  nav .links a { padding: 6px 0; position: relative; }
+  nav .links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1.5px;
+    background: var(--accent); transform: scaleX(0); transform-origin: right;
+    transition: transform .25s ease;
+  }
+  nav .links a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .btn-pill {
+    background: var(--accent); color: #fff;
+    padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.2px;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background .15s, transform .15s;
+    min-height: 40px;
+  }
+  .btn-pill:hover { background: var(--accent-hover); }
+  .btn-pill:active { transform: scale(0.97); }
+
+  /* ========== HERO (mobile first) ========== */
+  .hero { padding: 30px 20px 40px; max-width: var(--max-w); margin: 0 auto; }
+  .hero-eyebrow {
+    text-align: center; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(34px, 8vw, 76px);
+    line-height: 1.05; font-weight: 400;
+    text-align: center;
+    margin: 0 auto 18px; letter-spacing: -0.02em;
+    max-width: 1000px;
+  }
+  .hero h1 em { font-style: italic; font-weight: 300; color: var(--accent); }
+  .hero-sub {
+    text-align: center; font-size: 15px; color: var(--ink-soft);
+    max-width: 620px; margin: 0 auto 32px; line-height: 1.55;
+    padding: 0 8px;
+  }
+  .hero-image-wrap {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-md); margin-bottom: 24px;
+  }
+  .hero-image-wrap img {
+    width: 100%; display: block;
+    aspect-ratio: 4/3; object-fit: cover;
+    transition: transform .6s ease;
+  }
+  .hero-image-wrap:hover img { transform: scale(1.02); }
+  .hero-tag {
+    position: absolute; top: 14px; left: 14px;
+    background: rgba(255,255,255,0.92); color: var(--ink);
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+    backdrop-filter: blur(6px);
+  }
+  .hero-meta {
+    display: grid; grid-template-columns: 1fr; gap: 20px;
+    padding: 4px;
+  }
+  .hero-meta .block {
+    padding: 18px 0; border-top: 1px solid var(--border-soft);
+  }
+  .hero-meta .block:first-child { border-top: none; padding-top: 0; }
+  .hero-meta .label {
+    font-family: 'Fraunces', serif; font-size: 18px; font-weight: 500;
+    margin-bottom: 6px; letter-spacing: -0.01em;
+  }
+  .hero-meta .desc { font-size: 14px; color: var(--ink-soft); }
+  .hero-stat {
+    font-family: 'Fraunces', serif; font-size: 28px; font-weight: 400;
+    color: var(--accent); line-height: 1; margin-bottom: 4px;
+  }
+  .hero-stat-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-mute);
+  }
+
+  /* ========== SECTIONS ========== */
+  section { padding: 50px 20px; max-width: var(--max-w); margin: 0 auto; }
+  section.wide { max-width: none; padding-left: 0; padding-right: 0; }
+  section.wide .inner { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+  .section-head { margin-bottom: 30px; }
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 400; line-height: 1.08;
+    letter-spacing: -0.02em; margin-bottom: 14px;
+  }
+  .section-head p { color: var(--ink-soft); font-size: 15px; max-width: 520px; }
+  .eyebrow {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--accent); font-weight: 600; margin-bottom: 12px;
+  }
+
+  /* ========== RHYTHM ========== */
+  .rhythm-wrap { background: var(--bg-alt); border-radius: var(--radius-lg); padding: 20px; }
+  .rhythm {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--border); border-radius: var(--radius); overflow: hidden;
+  }
+  .rhythm-cell {
+    background: var(--bg-alt); padding: 18px 16px;
+    display: flex; flex-direction: column; gap: 4px;
+    transition: background .2s;
+  }
+  .rhythm-cell:hover { background: var(--bg); }
+  .rhythm-time {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
+    color: var(--accent); text-transform: uppercase;
+  }
+  .rhythm-meal {
+    font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .rhythm-note { font-size: 12px; color: var(--ink-mute); }
+
+  /* ========== 7 DAY PLAN ========== */
+  .day-tabs-wrap {
+    position: sticky; top: 62px; z-index: 20;
+    background: var(--bg-alt);
+    margin: 0 -20px 20px;
+    padding: 12px 20px 8px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .day-tabs {
+    display: flex; gap: 8px; overflow-x: auto;
+    scroll-behavior: smooth; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .day-tabs::-webkit-scrollbar { display: none; }
+  .day-tab {
+    padding: 9px 18px; border-radius: 999px;
+    background: transparent; border: 1px solid var(--border);
+    font-size: 13px; font-weight: 500; white-space: nowrap;
+    color: var(--ink); transition: all .2s;
+    min-height: 38px;
+  }
+  .day-tab:active { transform: scale(0.96); }
+  .day-tab.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  .day-summary {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 18px; background: var(--card); border-radius: var(--radius);
+    border: 1px solid var(--border-soft); margin-bottom: 20px;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .day-summary .label {
+    font-family: 'Fraunces', serif; font-size: 20px; font-weight: 500;
+  }
+  .day-totals { display: flex; gap: 16px; flex-wrap: wrap; }
+  .day-totals div { font-size: 10px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.5px; }
+  .day-totals strong {
+    display: block; font-family: 'Fraunces', serif; font-size: 18px;
+    color: var(--ink); font-weight: 500; margin-bottom: 1px;
+    transition: color .3s;
+  }
+  .day-totals.flash strong { color: var(--accent); }
+
+  .meal-grid {
+    display: grid; grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .meal-card {
+    background: var(--card); border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border-soft);
+    transition: transform .25s ease, box-shadow .25s ease;
+    display: flex; flex-direction: column;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .meal-card:active { transform: scale(0.98); }
+  @media (hover: hover) {
+    .meal-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  }
+  .meal-visual {
+    aspect-ratio: 16/10; position: relative; overflow: hidden;
+    background-size: cover; background-position: center;
+  }
+  .meal-visual::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.15));
+  }
+  .meal-visual img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .5s ease, opacity .3s;
+    opacity: 0;
+  }
+  .meal-visual img.loaded { opacity: 1; }
+  .meal-card:hover .meal-visual img { transform: scale(1.04); }
+  .meal-visual .badge {
+    position: absolute; top: 12px; left: 12px; z-index: 2;
+    background: var(--badge); color: var(--ink);
+    padding: 5px 11px; border-radius: 999px;
+    font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.8px;
+  }
+  .meal-visual .time-chip {
+    position: absolute; bottom: 12px; left: 12px; z-index: 2;
+    background: rgba(255,255,255,0.95); color: var(--ink);
+    padding: 5px 10px; border-radius: 6px;
+    font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    backdrop-filter: blur(4px);
+  }
+  .meal-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; }
+  .meal-title {
+    font-family: 'Fraunces', serif; font-size: 20px; font-weight: 500;
+    margin-bottom: 6px; letter-spacing: -0.01em; line-height: 1.2;
+  }
+  .meal-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.5; flex: 1; }
+  .meal-macros {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    margin-top: 14px; padding-top: 12px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 9px; color: var(--ink-mute); letter-spacing: 0.5px;
+  }
+  .meal-macros span strong {
+    display: block; font-family: 'Fraunces', serif; font-size: 14px;
+    color: var(--ink); font-weight: 500; margin-bottom: 1px;
+  }
+
+  /* ========== MEAL DETAIL SHEET ========== */
+  .sheet-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 90; opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+    backdrop-filter: blur(4px);
+  }
+  .sheet-overlay.open { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed; z-index: 91;
+    left: 0; right: 0; bottom: 0;
+    background: var(--bg); border-radius: 20px 20px 0 0;
+    max-height: 88vh; overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+    padding-bottom: calc(20px + var(--safe-bottom));
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.15);
+  }
+  .sheet.open { transform: translateY(0); }
+  .sheet-handle {
+    width: 40px; height: 4px; background: var(--border);
+    border-radius: 2px; margin: 12px auto 0;
+  }
+  .sheet-close {
+    position: absolute; top: 14px; right: 14px;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.9); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 300;
+    z-index: 2; backdrop-filter: blur(4px);
+  }
+  .sheet-hero { aspect-ratio: 16/10; overflow: hidden; background: var(--bg-alt); position: relative; }
+  .sheet-hero img { width: 100%; height: 100%; object-fit: cover; }
+  .sheet-body { padding: 24px 22px; }
+  .sheet-time {
+    font-size: 11px; color: var(--accent); text-transform: uppercase;
+    letter-spacing: 1.5px; font-weight: 600; margin-bottom: 8px;
+  }
+  .sheet h3 {
+    font-family: 'Fraunces', serif; font-size: 28px; font-weight: 500;
+    margin-bottom: 10px; letter-spacing: -0.01em; line-height: 1.15;
+  }
+  .sheet-desc { font-size: 15px; color: var(--ink-soft); margin-bottom: 22px; }
+  .sheet-macro-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    margin-bottom: 24px;
+  }
+  .sheet-macro {
+    background: var(--card); padding: 14px 10px; border-radius: 10px;
+    text-align: center; border: 1px solid var(--border-soft);
+  }
+  .sheet-macro strong {
+    display: block; font-family: 'Fraunces', serif; font-size: 22px;
+    color: var(--ink); margin-bottom: 2px;
+  }
+  .sheet-macro span { font-size: 10px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.5px; }
+  .sheet-section-title {
+    font-family: 'Fraunces', serif; font-size: 15px; font-weight: 500;
+    margin-bottom: 10px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .sheet-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .sheet-tag {
+    padding: 6px 12px; border-radius: 999px; background: var(--accent-soft);
+    font-size: 12px; color: var(--accent); font-weight: 500;
+  }
+
+  /* ========== POWER FOODS ========== */
+  .foods-scroll {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .food-tile {
+    background: var(--card); border-radius: var(--radius);
+    border: 1px solid var(--border-soft); overflow: hidden;
+    transition: transform .2s ease;
+  }
+  .food-tile:active { transform: scale(0.97); }
+  .food-visual {
+    aspect-ratio: 1/1; overflow: hidden; position: relative;
+    background-size: cover; background-position: center;
+  }
+  .food-visual img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .4s, opacity .3s; opacity: 0;
+  }
+  .food-visual img.loaded { opacity: 1; }
+  .food-tile:hover .food-visual img { transform: scale(1.06); }
+  .food-body { padding: 12px 14px 16px; }
+  .food-body h5 {
+    font-family: 'Fraunces', serif; font-size: 16px; font-weight: 500;
+    margin-bottom: 3px; letter-spacing: -0.01em;
+  }
+  .food-body p { font-size: 12px; color: var(--ink-soft); line-height: 1.4; }
+
+  /* ========== SWAPS ========== */
+  .swaps {
+    background: var(--card); border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border-soft);
+  }
+  .swap-row {
+    display: grid; grid-template-columns: 1fr 30px 1fr; gap: 8px;
+    padding: 16px 18px; border-bottom: 1px solid var(--border-soft);
+    align-items: center; transition: background .15s;
+  }
+  .swap-row:last-child { border-bottom: none; }
+  .swap-row:hover { background: rgba(255,255,255,0.4); }
+  .swap-row .from {
+    color: var(--ink-mute); text-decoration: line-through; font-size: 13px;
+  }
+  .swap-row .arrow {
+    text-align: center; color: var(--accent);
+    font-family: 'Fraunces', serif; font-size: 18px;
+  }
+  .swap-row .to {
+    font-family: 'Fraunces', serif; font-size: 15px; color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ========== LIFESTYLE ========== */
+  .lifestyle-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .lifestyle-card {
+    padding: 22px 18px; background: var(--card); border-radius: var(--radius);
+    border: 1px solid var(--border-soft);
+    transition: transform .2s;
+  }
+  .lifestyle-card:active { transform: scale(0.97); }
+  .lifestyle-icon {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+  }
+  .lifestyle-icon svg { width: 20px; height: 20px; }
+  .lifestyle-card h4 {
+    font-family: 'Fraunces', serif; font-size: 18px; font-weight: 500;
+    margin-bottom: 6px; letter-spacing: -0.01em;
+  }
+  .lifestyle-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+
+  /* ========== DISCLAIMER ========== */
+  .disclaimer-box {
+    background: #fff7e6; border: 1px solid #f0e0b6; color: #6b5520;
+    padding: 18px 20px; border-radius: var(--radius);
+    font-size: 13px; line-height: 1.6;
+  }
+  .disclaimer-box strong { color: #5a4615; font-weight: 600; }
+
+  /* ========== FLOATING CTA ========== */
+  .fab {
+    position: fixed; bottom: calc(16px + var(--safe-bottom)); right: 16px;
+    z-index: 40; background: var(--accent); color: #fff;
+    padding: 12px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+    box-shadow: 0 8px 24px rgba(15,61,46,0.35);
+    transform: translateY(100px); opacity: 0;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .fab.show { transform: translateY(0); opacity: 1; }
+  .fab:active { transform: scale(0.95); }
+
+  /* ========== FOOTER ========== */
+  footer { background: var(--accent); color: #e8e1d0; padding: 50px 20px 30px; margin-top: 40px; }
+  .footer-inner { max-width: var(--max-w); margin: 0 auto; }
+  .footer-top {
+    display: grid; grid-template-columns: 1fr; gap: 32px;
+    padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  footer h5 {
+    font-family: 'Fraunces', serif; font-size: 16px; font-weight: 500;
+    margin-bottom: 12px; color: #fff;
+  }
+  footer .tagline {
+    font-family: 'Fraunces', serif; font-size: 24px; font-weight: 300;
+    line-height: 1.25; color: #fff; max-width: 380px;
+  }
+  footer ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  footer li { font-size: 13px; }
+  footer a { opacity: 0.85; }
+  footer a:hover { opacity: 1; }
+  .footer-bottom {
+    padding-top: 20px; display: flex; flex-direction: column; gap: 6px;
+    font-size: 11px; opacity: 0.7;
+  }
+
+  /* ========== TABLET (640+) ========== */
+  @media (min-width: 640px) {
+    nav.top { padding: 16px 28px; }
+    .hero { padding: 50px 28px; }
+    section { padding: 70px 28px; }
+    section.wide .inner { padding: 0 28px; }
+    .hero-meta { grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+    .hero-meta .block { border-top: none; padding: 0; }
+    .rhythm { grid-template-columns: repeat(4, 1fr); }
+    .meal-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .foods-scroll { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .lifestyle-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .footer-top { grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+    footer ul { grid-template-columns: 1fr; gap: 10px; }
+    .footer-bottom { flex-direction: row; justify-content: space-between; }
+    .sheet { left: 50%; right: auto; bottom: 0; width: 100%; max-width: 560px; transform: translate(-50%, 100%); }
+    .sheet.open { transform: translate(-50%, 0); }
+  }
+
+  /* ========== DESKTOP (900+) ========== */
+  @media (min-width: 900px) {
+    nav.top { padding: 16px 40px; }
+    nav .links { display: flex; }
+    .hero { padding: 60px 40px 50px; }
+    section { padding: 80px 40px; }
+    section.wide .inner { padding: 0 40px; }
+    .hero-sub { font-size: 17px; }
+    .rhythm { grid-template-columns: repeat(7, 1fr); }
+    .section-head {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; margin-bottom: 50px; align-items: end;
+    }
+    .section-head h2 { margin-bottom: 0; }
+    .section-head p { font-size: 16px; max-width: 480px; }
+    .meal-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .foods-scroll { grid-template-columns: repeat(5, 1fr); gap: 18px; }
+    .lifestyle-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .day-tabs-wrap { top: 70px; margin: 0 -40px 24px; padding: 14px 40px 10px; }
+    .swap-row { padding: 20px 28px; grid-template-columns: 1fr 50px 1fr; gap: 0; }
+    .swap-row .from { font-size: 15px; }
+    .swap-row .to { font-size: 17px; }
+    .footer-top { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; }
+    .meal-visual { aspect-ratio: 4/3; }
+  }
+
+  /* ========== DESKTOP LARGE (1200+) ========== */
+  @media (min-width: 1200px) {
+    .meal-grid { grid-template-columns: repeat(3, 1fr); }
+    .lifestyle-grid { grid-template-columns: repeat(6, 1fr); }
+    .foods-scroll { grid-template-columns: repeat(5, 1fr); }
+  }
+
+  /* Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav class="top" id="topnav">
+  <div class="logo">nourish</div>
+  <div class="links">
+    <a href="#plan">The plan</a>
+    <a href="#rhythm">Rhythm</a>
+    <a href="#foods">Foods</a>
+    <a href="#lifestyle">Lifestyle</a>
+  </div>
+  <a href="#plan" class="btn-pill">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    Start today
+  </a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow reveal">Eggitarian · Tamil Nadu · PCOD-friendly</div>
+  <h1 class="reveal d1">Everyday food,<br/><em>thoughtfully balanced.</em></h1>
+  <p class="hero-sub reveal d2">
+    A simple, delicious weekly plan built around Tamil staples — millets, greens, dals, eggs — with lower glycemic load and higher protein. Easy to cook, easy to follow, kind to your body.
+  </p>
+
+  <div class="hero-image-wrap reveal d3">
+    <span class="hero-tag">Signature plate</span>
+    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1600&q=80"
+         alt="A balanced bowl with greens, sweet potato, chickpeas and avocado" />
+  </div>
+
+  <div class="hero-meta">
+    <div class="block reveal">
+      <div class="label">Why this plan works</div>
+      <div class="desc">Low glycemic load, protein at every meal, greens 4–5× a week, a 12-hour overnight fast. No crash diet — sustainable, familiar, flavorful.</div>
+    </div>
+    <div class="block reveal d1">
+      <div class="hero-stat">1500–1700</div>
+      <div class="hero-stat-label">Kcal / day</div>
+    </div>
+    <div class="block reveal d2">
+      <div class="hero-stat">6</div>
+      <div class="hero-stat-label">Meals / snacks daily</div>
+    </div>
+  </div>
+</header>
+
+<!-- DAILY RHYTHM -->
+<section id="rhythm">
+  <div class="section-head reveal">
+    <div>
+      <div class="eyebrow">Daily rhythm</div>
+      <h2>One day, seven touch-points.</h2>
+    </div>
+    <p>Eat every 3–4 hours. Largest meal at lunch, lightest at dinner. 12 hours between dinner and breakfast.</p>
+  </div>
+  <div class="rhythm-wrap reveal d1">
+    <div class="rhythm">
+      <div class="rhythm-cell"><div class="rhythm-time">6:30 AM</div><div class="rhythm-meal">Methi water</div><div class="rhythm-note">Insulin sensitivity</div></div>
+      <div class="rhythm-cell"><div class="rhythm-time">8:30 AM</div><div class="rhythm-meal">Breakfast</div><div class="rhythm-note">Protein + fiber</div></div>
+      <div class="rhythm-cell"><div class="rhythm-time">11:00 AM</div><div class="rhythm-meal">Fruit</div><div class="rhythm-note">Micronutrients</div></div>
+      <div class="rhythm-cell"><div class="rhythm-time">1:30 PM</div><div class="rhythm-meal">Lunch</div><div class="rhythm-note">Largest meal</div></div>
+      <div class="rhythm-cell"><div class="rhythm-time">4:30 PM</div><div class="rhythm-meal">Snack</div><div class="rhythm-note">Light protein</div></div>
+      <div class="rhythm-cell"><div class="rhythm-time">7:30 PM</div><div class="rhythm-meal">Dinner</div><div class="rhythm-note">Easy to digest</div></div>
+      <div class="rhythm-cell"><div class="rhythm-time">10:00 PM</div><div class="rhythm-meal">Bedtime</div><div class="rhythm-note">Turmeric milk</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7-DAY PLAN -->
+<section id="plan" class="wide" style="background: var(--bg-alt); padding-top: 60px; padding-bottom: 60px;">
+  <div class="inner">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">15-day plan</div>
+        <h2>Tap a day. Tap a meal.</h2>
+      </div>
+      <p>Swipe through 15 days of balanced meals. Tap any card for ingredients, prep notes, and the full macro breakdown.</p>
+    </div>
+
+    <div class="day-tabs-wrap">
+      <div class="day-tabs" id="dayTabs"></div>
+    </div>
+
+    <div class="day-summary reveal">
+      <div class="label" id="dayLabel">Monday</div>
+      <div class="day-totals" id="dayTotals"></div>
+    </div>
+
+    <div class="meal-grid" id="mealGrid"></div>
+  </div>
+</section>
+
+<!-- POWER FOODS -->
+<section id="foods">
+  <div class="section-head reveal">
+    <div>
+      <div class="eyebrow">Power foods</div>
+      <h2>Work these in daily.</h2>
+    </div>
+    <p>Small additions with outsized impact. Most already live in your kitchen — just use them more deliberately.</p>
+  </div>
+  <div class="foods-scroll" id="foodsGrid"></div>
+</section>
+
+<!-- SWAPS -->
+<section class="wide" style="background: var(--bg-alt);">
+  <div class="inner">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Smart swaps</div>
+        <h2>Nothing removed.<br/>Everything upgraded.</h2>
+      </div>
+      <p>Same rhythm, same flavors, better outcomes. Keeps the plan sustainable inside a Tamil household.</p>
+    </div>
+    <div class="swaps reveal d1">
+      <div class="swap-row"><div class="from">White rice every meal</div><div class="arrow">→</div><div class="to">Red rice or millet rice, 4 days/week</div></div>
+      <div class="swap-row"><div class="from">White-rice idli</div><div class="arrow">→</div><div class="to">Batter mixed with ragi or oats</div></div>
+      <div class="swap-row"><div class="from">4–5 idlis alone</div><div class="arrow">→</div><div class="to">2–3 idlis + 1 boiled egg</div></div>
+      <div class="swap-row"><div class="from">Sugar in coffee</div><div class="arrow">→</div><div class="to">Cinnamon, or skip sweetener</div></div>
+      <div class="swap-row"><div class="from">Rava upma</div><div class="arrow">→</div><div class="to">Millet upma or oats upma</div></div>
+      <div class="swap-row"><div class="from">Ghee dosai daily</div><div class="arrow">→</div><div class="to">Plain dosai with gingelly oil</div></div>
+      <div class="swap-row"><div class="from">Bakery rusk with tea</div><div class="arrow">→</div><div class="to">Roasted chana or nuts</div></div>
+      <div class="swap-row"><div class="from">Maida snacks</div><div class="arrow">→</div><div class="to">Sundal, sprouts, makhana</div></div>
+      <div class="swap-row"><div class="from">Packaged juice</div><div class="arrow">→</div><div class="to">Buttermilk or coconut water</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFESTYLE -->
+<section id="lifestyle">
+  <div class="section-head reveal">
+    <div>
+      <div class="eyebrow">Beyond the plate</div>
+      <h2>Diet does half the work.</h2>
+    </div>
+    <p>Sleep, movement, and stress management carry the other half. Non-negotiable for consistent results.</p>
+  </div>
+  <div class="lifestyle-grid">
+    <div class="lifestyle-card reveal">
+      <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
+      <h4>7.5–9 hrs sleep</h4>
+      <p>Lights out before 11 PM. Poor sleep worsens insulin resistance.</p>
+    </div>
+    <div class="lifestyle-card reveal d1">
+      <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.5"/><path d="M9 20l3-6 3 6M8 10l4 2 4-2M9 14h6"/></svg></div>
+      <h4>30–45 min / day</h4>
+      <p>Brisk walking or surya namaskar. Strength training 3×/week.</p>
+    </div>
+    <div class="lifestyle-card reveal d2">
+      <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2 2 4 2 6 0s4-2 6 0 4 2 6 0M3 18c2 2 4 2 6 0s4-2 6 0 4 2 6 0M3 6c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/></svg></div>
+      <h4>10 min pranayama</h4>
+      <p>Nadi shodhana or meditation. High cortisol disrupts hormones.</p>
+    </div>
+    <div class="lifestyle-card reveal">
+      <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></div>
+      <h4>Morning sun</h4>
+      <p>15–20 minutes for vitamin D. Mood and metabolism.</p>
+    </div>
+    <div class="lifestyle-card reveal d1">
+      <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+      <h4>2.5–3 L water</h4>
+      <p>Plain water, buttermilk, herbal teas. Limit coffee to 1/day.</p>
+    </div>
+    <div class="lifestyle-card reveal d2">
+      <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+      <h4>80% adherence</h4>
+      <p>Consistency beats perfection. Give it 10–12 weeks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLAIMER -->
+<section style="padding-top: 10px;">
+  <div class="disclaimer-box reveal">
+    <strong>A note on this plan.</strong> This is a general framework, not medical advice. Please validate with your gynecologist and a registered dietitian — especially for calorie targets, supplements, and any PCOD-specific guidance. Track fasting insulin, HbA1c, TSH, vitamin D, B12, and ferritin before starting.
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="tagline">Food that tastes like home.<br/>A plan that fits real life.</div>
+      </div>
+      <div>
+        <h5>The plan</h5>
+        <ul>
+          <li><a href="#rhythm">Daily rhythm</a></li>
+          <li><a href="#plan">15-day menu</a></li>
+          <li><a href="#foods">Power foods</a></li>
+          <li><a href="#lifestyle">Lifestyle</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#">Grocery list</a></li>
+          <li><a href="#">Find a dietitian</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Nourish · Tamil kitchen, modern rhythm.</div>
+      <div>Not medical advice. Consult a licensed practitioner.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MEAL DETAIL SHEET -->
+<div class="sheet-overlay" id="sheetOverlay"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="sheet-handle"></div>
+  <button class="sheet-close" id="sheetClose" aria-label="Close">✕</button>
+  <div class="sheet-hero" id="sheetHero"><img id="sheetImg" src="" alt="" /></div>
+  <div class="sheet-body">
+    <div class="sheet-time" id="sheetTime"></div>
+    <h3 id="sheetTitle"></h3>
+    <p class="sheet-desc" id="sheetDesc"></p>
+    <div class="sheet-macro-grid">
+      <div class="sheet-macro"><strong id="sMCal"></strong><span>Calories</span></div>
+      <div class="sheet-macro"><strong id="sMP"></strong><span>Protein</span></div>
+      <div class="sheet-macro"><strong id="sMC"></strong><span>Carbs</span></div>
+      <div class="sheet-macro"><strong id="sMF"></strong><span>Fat</span></div>
+    </div>
+    <div class="sheet-section-title">Why it works</div>
+    <div class="sheet-tags" id="sheetTags"></div>
+    <div class="sheet-section-title">Prep notes</div>
+    <p style="font-size:14px; color: var(--ink-soft);" id="sheetNotes"></p>
+  </div>
+</div>
+
+<!-- FLOATING CTA -->
+<a href="#plan" class="fab" id="fab">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+  View today's plan
+</a>
+
+<script>
+  // ============ IMAGE URL HELPER ============
+  // Keyword lookup → verified Unsplash food photos (fast, reliable CDN)
+  const U = (id, w=800) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+  const IMG_MAP = {
+    // breakfast / batter items
+    dosa: '1589301760014-d929f3979dbc', idli: '1589301760014-d929f3979dbc',
+    adai: '1589301760014-d929f3979dbc', uttapam: '1589301760014-d929f3979dbc',
+    cheela: '1589301760014-d929f3979dbc', chutney: '1589301760014-d929f3979dbc',
+    breakfast: '1589301760014-d929f3979dbc', 'indian-breakfast': '1589301760014-d929f3979dbc',
+    tamil: '1589301760014-d929f3979dbc', pancake: '1589301760014-d929f3979dbc',
+    // eggs
+    egg: '1587486913049-53fc88980cfc', 'brown-eggs': '1587486913049-53fc88980cfc',
+    'boiled-egg': '1587486913049-53fc88980cfc', eggs: '1587486913049-53fc88980cfc',
+    omelette: '1525351484163-7529414344d8', 'scrambled-eggs': '1525351484163-7529414344d8',
+    scrambled: '1525351484163-7529414344d8', toast: '1525351484163-7529414344d8',
+    bhurji: '1525351484163-7529414344d8', 'egg-salad': '1525351484163-7529414344d8',
+    // fruit
+    fruit: '1568702846914-96b305d2aaeb', apple: '1568702846914-96b305d2aaeb',
+    'fresh-fruit': '1568702846914-96b305d2aaeb', banana: '1568702846914-96b305d2aaeb',
+    guava: '1536511132770-e5058c7e8c46',
+    orange: '1547514701-42782101795e', citrus: '1547514701-42782101795e', mosambi: '1547514701-42782101795e',
+    pear: '1601648764650-f00aef32a858',
+    papaya: '1617112848923-cc2234396a8d',
+    pomegranate: '1615484477201-9f4953340fab',
+    // nuts / legumes / seeds
+    nuts: '1615485500704-8e990f9900f7', almonds: '1615485500704-8e990f9900f7',
+    walnuts: '1615485500704-8e990f9900f7', 'almond-milk': '1615485500704-8e990f9900f7',
+    chickpeas: '1615485500704-8e990f9900f7', 'roasted-chickpeas': '1615485500704-8e990f9900f7',
+    sundal: '1615485500704-8e990f9900f7', snack: '1615485500704-8e990f9900f7',
+    seeds: '1615485500704-8e990f9900f7', 'flax-seeds': '1615485500704-8e990f9900f7',
+    'pumpkin-seeds': '1615485500704-8e990f9900f7', 'fenugreek-seeds': '1615485500704-8e990f9900f7',
+    sesame: '1615485500704-8e990f9900f7', 'sesame-oil': '1615485500704-8e990f9900f7',
+    makhana: '1599487488170-d11ec9c172f0', foxnuts: '1599487488170-d11ec9c172f0',
+    // greens / sprouts
+    sprouts: '1540420773420-3366772f4999', 'moong-sprouts': '1540420773420-3366772f4999',
+    'mung-sprouts': '1540420773420-3366772f4999', greens: '1540420773420-3366772f4999',
+    spinach: '1540420773420-3366772f4999', palak: '1540420773420-3366772f4999',
+    'drumstick-leaves': '1540420773420-3366772f4999', salad: '1540420773420-3366972f4999',
+    'grilled-vegetables': '1540420773420-3366772f4999', vegetables: '1540420773420-3366772f4999',
+    // curry / lunch / rice
+    curry: '1565557623262-b51c2513a641', 'indian-curry': '1565557623262-b51c2513a641',
+    'vegetable-curry': '1565557623262-b51c2513a641', kulambu: '1565557623262-b51c2513a641',
+    kuzhambu: '1565557623262-b51c2513a641', kurma: '1565557623262-b51c2513a641',
+    thali: '1567188040759-fb8a883dc6d8', 'south-indian-thali': '1567188040759-fb8a883dc6d8',
+    'tamil-thali': '1567188040759-fb8a883dc6d8', biryani: '1567188040759-fb8a883dc6d8',
+    quinoa: '1567188040759-fb8a883dc6d8', 'brown-rice': '1567188040759-fb8a883dc6d8',
+    rice: '1596797038530-2c107229654b', 'south-indian-meal': '1596797038530-2c107229654b',
+    'indian-meal': '1596797038530-2c107229654b', 'indian-lunch': '1596797038530-2c107229654b',
+    'tamil-meal': '1596797038530-2c107229654b', 'tamil-food': '1596797038530-2c107229654b',
+    lunch: '1596797038530-2c107229654b', meal: '1596797038530-2c107229654b',
+    sambar: '1596797038530-2c107229654b', rasam: '1596797038530-2c107229654b',
+    'lemon-rice': '1596797038530-2c107229654b', indian: '1596797038530-2c107229654b',
+    avial: '1596797038530-2c107229654b', kootu: '1596797038530-2c107229654b',
+    // dal / roti
+    dal: '1585937421612-70a008356fbe', 'dal,rice': '1585937421612-70a008356fbe',
+    roti: '1585937421612-70a008356fbe', chapati: '1585937421612-70a008356fbe',
+    phulka: '1585937421612-70a008356fbe', 'roti,dal': '1585937421612-70a008356fbe',
+    paneer: '1585937421612-70a008356fbe', 'palak-paneer': '1585937421612-70a008356fbe',
+    // khichdi / pongal / upma / porridge
+    khichdi: '1546833999-b9f581a1996d', yogurt: '1546833999-b9f581a1996d',
+    curd: '1546833999-b9f581a1996d', bowl: '1546833999-b9f581a1996d',
+    pongal: '1631452180519-c014fe946bc7', millet: '1631452180519-c014fe946bc7',
+    upma: '1626132647523-66c5b901a038', oats: '1626132647523-66c5b901a038',
+    porridge: '1626132647523-66c5b901a038', ragi: '1626132647523-66c5b901a038',
+    vermicelli: '1626132647523-66c5b901a038', cucumber: '1540420773420-3366772f4999',
+    // drinks
+    tea: '1571934811356-5cc061b6821f', 'herbal-tea': '1571934811356-5cc061b6821f',
+    herbal: '1571934811356-5cc061b6821f', chamomile: '1571934811356-5cc061b6821f',
+    tulsi: '1571934811356-5cc061b6821f', coffee: '1571934811356-5cc061b6821f',
+    cinnamon: '1571934811356-5cc061b6821f', spice: '1571934811356-5cc061b6821f',
+    'turmeric-milk': '1615485925600-97237c4fc1ec', 'golden-milk': '1615485925600-97237c4fc1ec',
+    turmeric: '1615485925600-97237c4fc1ec', golden: '1615485925600-97237c4fc1ec',
+    milk: '1615485925600-97237c4fc1ec',
+    water: '1556881286-fc6915169721', 'lemon-water': '1556881286-fc6915169721',
+    lemon: '1556881286-fc6915169721', glass: '1556881286-fc6915169721',
+    // soups etc
+    soup: '1565557623262-b51c2513a641', healthy: '1540420773420-3366772f4999',
+    'healthy-indian-food': '1596797038530-2c107229654b', 'healthy-meal-plan': '1596797038530-2c107229654b',
+  };
+  function F(keywords) {
+    const parts = String(keywords).split(',').map(s => s.trim().toLowerCase());
+    for (const k of parts) {
+      if (IMG_MAP[k]) return U(IMG_MAP[k]);
+    }
+    return U('1596797038530-2c107229654b');
+  }
+
+  // ============ 15-DAY MEAL DATA ============
+  const meals = {
+    d1: [
+      { time: "Breakfast", title: "Ragi Dosai + Egg Omelette", desc: "2 ragi dosai + tomato-onion chutney + 2-egg omelette.", img: F('dosa,egg,indian-breakfast'), cal: 450, p: 22, c: 52, f: 16, tags: ["Whole grain", "High protein", "Low GI"], notes: "Ferment batter overnight. Cook on medium heat with gingelly oil." },
+      { time: "Mid-morning", title: "Guava", desc: "1 whole guava with skin — fiber and vitamin C.", img: F('guava,fruit'), cal: 70, p: 2, c: 16, f: 1, tags: ["Fiber", "Vitamin C"], notes: "Eat with skin for maximum fiber." },
+      { time: "Lunch", title: "Millet Rice + Sambar + Spinach", desc: "Millet rice + drumstick sambar + palak poriyal + curd.", img: F('south-indian-meal,thali'), badge: "Largest", cal: 560, p: 22, c: 82, f: 14, tags: ["Plate method", "Folate-rich"], notes: "½ cup millet rice, generous greens, small bowl curd." },
+      { time: "Snack", title: "Roasted Kadalai + Tea", desc: "Fistful of roasted chana with green tea.", img: F('roasted-chickpeas,snack'), cal: 140, p: 7, c: 18, f: 3, tags: ["Plant protein"], notes: "Green tea brewed 2–3 min only." },
+      { time: "Dinner", title: "Chapati + Egg Curry", desc: "2 multigrain chapati + egg curry with onion-tomato gravy.", img: F('chapati,curry,egg'), cal: 480, p: 22, c: 55, f: 16, tags: ["Iron-rich"], notes: "Curry with minimal oil, no cream. Boil eggs first." },
+      { time: "Bedtime", title: "Cinnamon Water", desc: "Warm water with a pinch of Ceylon cinnamon.", img: F('herbal-tea,cinnamon'), cal: 5, p: 0, c: 1, f: 0, tags: ["Blood sugar"], notes: "Ceylon cinnamon, not cassia." }
+    ],
+    d2: [
+      { time: "Breakfast", title: "Thinai Pongal", desc: "Foxtail millet pongal with pepper, jeera + coconut chutney.", img: F('pongal,millet'), cal: 420, p: 14, c: 62, f: 12, tags: ["Foxtail millet"], notes: "Minimal ghee — just for aroma. Add cashew for crunch." },
+      { time: "Mid-morning", title: "Apple", desc: "1 whole apple with skin.", img: F('apple,fruit'), cal: 95, p: 1, c: 25, f: 0, tags: ["Pectin fiber"], notes: "Polyphenols live in the peel." },
+      { time: "Lunch", title: "Red Rice + Rasam + Cabbage", desc: "Red rice + pepper rasam + cabbage poriyal + buttermilk.", img: F('indian-lunch,rasam,rice'), cal: 500, p: 17, c: 78, f: 11, tags: ["Low GI", "Probiotic"], notes: "Pepper rasam aids digestion. Buttermilk with curry leaves." },
+      { time: "Snack", title: "Almonds + Walnuts", desc: "6 almonds + 2 walnuts, soaked overnight.", img: F('almonds,walnuts,nuts'), cal: 120, p: 4, c: 4, f: 11, tags: ["Omega-3"], notes: "Soaking improves absorption." },
+      { time: "Dinner", title: "Paneer + Vegetable Soup", desc: "Clear vegetable soup + paneer tikka (minimal oil).", img: F('paneer,soup,vegetables'), cal: 380, p: 22, c: 18, f: 22, tags: ["High protein", "Low carb"], notes: "Grill paneer on tawa with 1 tsp oil and tandoori masala." },
+      { time: "Bedtime", title: "Turmeric Milk", desc: "½ cup low-fat milk + turmeric + black pepper.", img: F('turmeric-milk,golden-milk'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "Pepper boosts curcumin absorption 20×." }
+    ],
+    d3: [
+      { time: "Breakfast", title: "Adai + Avial", desc: "2 mixed-dal adai + avial with minimal coconut.", img: F('adai,avial,south-indian'), badge: "Protein-rich", cal: 460, p: 20, c: 58, f: 16, tags: ["Multiple dals"], notes: "Toor, chana, urad, moong soaked 4 hours." },
+      { time: "Mid-morning", title: "Papaya", desc: "1 cup papaya — digestion and folate.", img: F('papaya,fruit'), cal: 60, p: 1, c: 15, f: 0, tags: ["Folate"], notes: "Ripe papaya only." },
+      { time: "Lunch", title: "Brown Rice + Kootu", desc: "Brown rice + poosanikai kootu + cabbage poriyal + curd.", img: F('vegetable-curry,brown-rice'), cal: 520, p: 18, c: 80, f: 12, tags: ["Fiber-rich"], notes: "Kootu = dal + vegetable. White pumpkin works well." },
+      { time: "Snack", title: "Moong Sprouts Chat", desc: "Sprouts with tomato, onion, lemon, coriander.", img: F('sprouts,salad'), cal: 150, p: 10, c: 20, f: 2, tags: ["Folate"], notes: "Sprout moong 12–18 hours. Eat raw or lightly steamed." },
+      { time: "Dinner", title: "Veggie Omelette", desc: "3-egg veggie omelette with spinach, onion, tomato + 1 toast.", img: F('omelette,vegetables,breakfast'), cal: 420, p: 24, c: 28, f: 22, tags: ["Choline", "High protein"], notes: "Use whole eggs, not whites. Multigrain toast." },
+      { time: "Bedtime", title: "Tulsi Tea", desc: "Tulsi or chamomile tea, unsweetened.", img: F('herbal-tea,tulsi'), cal: 5, p: 0, c: 1, f: 0, tags: ["Adaptogenic"], notes: "Steep 4 minutes." }
+    ],
+    d4: [
+      { time: "Breakfast", title: "Kambu Dosai + Egg", desc: "2 pearl millet dosai + coconut chutney + 1 boiled egg.", img: F('dosa,egg,indian'), cal: 430, p: 19, c: 52, f: 15, tags: ["Pearl millet", "Iron-rich"], notes: "Egg soft-boiled 6 minutes." },
+      { time: "Mid-morning", title: "Orange", desc: "1 whole orange or sweet lime.", img: F('orange,citrus,fruit'), cal: 65, p: 1, c: 16, f: 0, tags: ["Vitamin C"], notes: "Whole fruit, not juice." },
+      { time: "Lunch", title: "Millet Rice + Sambar", desc: "Varagu rice + drumstick sambar + beetroot poriyal + buttermilk.", img: F('sambar,rice,indian-meal'), cal: 540, p: 20, c: 80, f: 14, tags: ["Kodo millet"], notes: "Beetroot for iron and folate." },
+      { time: "Snack", title: "Kadalai Sundal", desc: "Boiled chana tempered with mustard, curry leaves.", img: F('sundal,chickpeas'), cal: 160, p: 9, c: 22, f: 3, tags: ["Traditional"], notes: "1 tsp coconut oil for tempering. Lime at the end." },
+      { time: "Dinner", title: "Chapati + Lauki Sabzi", desc: "2 multigrain chapati + bottle gourd curry + salad.", img: F('chapati,vegetable,roti'), cal: 400, p: 14, c: 62, f: 10, tags: ["Light dinner"], notes: "Lauki (suraikkai) with light tempering. Easy on the gut." },
+      { time: "Bedtime", title: "Lemon Water", desc: "Warm water with a squeeze of lemon.", img: F('lemon-water,glass'), cal: 8, p: 0, c: 2, f: 0, tags: ["Hydrating"], notes: "Fresh lemon only." }
+    ],
+    d5: [
+      { time: "Breakfast", title: "Uthappam + Egg", desc: "Multigrain uthappam loaded with veggies + 1 boiled egg.", img: F('uthappam,dosa'), cal: 440, p: 20, c: 58, f: 14, tags: ["Fermented"], notes: "Top batter with onion, tomato, capsicum before cooking." },
+      { time: "Mid-morning", title: "Pear", desc: "1 pear — soluble fiber.", img: F('pear,fruit'), cal: 100, p: 1, c: 27, f: 0, tags: ["Soluble fiber"], notes: "Eat with skin." },
+      { time: "Lunch", title: "Red Rice + Greens", desc: "Red rice + keerai masiyal + pepper rasam + curd.", img: F('healthy-indian-food,greens'), cal: 510, p: 20, c: 78, f: 12, tags: ["Iron-rich"], notes: "Keerai = sautéed mashed greens. Murungai or arai keerai." },
+      { time: "Snack", title: "Makhana + Green Tea", desc: "1 cup roasted makhana with green tea.", img: F('makhana,foxnuts,snack'), cal: 110, p: 4, c: 22, f: 1, tags: ["Low calorie"], notes: "Dry roast with pink salt and pepper." },
+      { time: "Dinner", title: "Egg Salad + Sprouts", desc: "Boiled egg salad with sprouts, cucumber, olive oil, lemon.", img: F('egg-salad,sprouts,healthy'), cal: 380, p: 22, c: 22, f: 20, tags: ["High protein", "Low carb"], notes: "2 boiled eggs quartered, tossed with sprouts and vegetables." },
+      { time: "Bedtime", title: "Turmeric Milk", desc: "Anti-inflammatory nightcap.", img: F('turmeric-milk'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "Pinch of nutmeg helps sleep." }
+    ],
+    d6: [
+      { time: "Breakfast", title: "Ragi Porridge + Egg", desc: "Ragi porridge (sweet or savory) + 1 boiled egg.", img: F('porridge,ragi,breakfast'), cal: 400, p: 18, c: 58, f: 11, tags: ["Calcium-rich"], notes: "Savory version with buttermilk, small onion, chilli." },
+      { time: "Mid-morning", title: "Pomegranate", desc: "½ cup pomegranate — iron and antioxidants.", img: F('pomegranate,fruit'), cal: 75, p: 1, c: 18, f: 1, tags: ["Iron"], notes: "De-seed in a bowl of water." },
+      { time: "Lunch", title: "Brown Rice + Kulambu", desc: "Brown rice + vatha kuzhambu + cabbage poriyal + buttermilk.", img: F('indian-curry,brown-rice'), cal: 530, p: 18, c: 82, f: 12, tags: ["Sundried veg"], notes: "Kuzhambu with sundakkai and manathakkali." },
+      { time: "Snack", title: "Boiled Egg + Sticks", desc: "1 boiled egg with cucumber and carrot.", img: F('boiled-egg,vegetables'), cal: 110, p: 8, c: 6, f: 6, tags: ["Choline"], notes: "Season with cracked pepper." },
+      { time: "Dinner", title: "Paneer + Veggies", desc: "Grilled paneer + stir-fried vegetables + salad.", img: F('paneer,grilled-vegetables'), cal: 420, p: 26, c: 20, f: 26, tags: ["High protein"], notes: "100g paneer, mixed vegetables on tawa." },
+      { time: "Bedtime", title: "Warm Water", desc: "Plain warm water — gentle close.", img: F('water,glass'), cal: 0, p: 0, c: 0, f: 0, tags: ["Hydration"], notes: "Body temperature, sip slowly." }
+    ],
+    d7: [
+      { time: "Breakfast", title: "Idli + Sambar + Egg", desc: "3 idli with ragi-mixed batter + sambar + 1 boiled egg.", img: F('idli,sambar'), cal: 430, p: 18, c: 62, f: 10, tags: ["Fermented"], notes: "Mix ragi into last hour of fermentation." },
+      { time: "Mid-morning", title: "Banana", desc: "1 small banana — potassium and quick energy.", img: F('banana,fruit'), cal: 90, p: 1, c: 23, f: 0, tags: ["Potassium"], notes: "Small banana, not ripe-yellow. Slightly green better." },
+      { time: "Lunch", title: "Millet Rice + Rasam", desc: "Thinai rice + paruppu rasam + keerai kootu + curd.", img: F('rasam,rice,tamil-food'), cal: 520, p: 22, c: 78, f: 12, tags: ["Foxtail millet"], notes: "Paruppu rasam with toor dal base." },
+      { time: "Snack", title: "Steamed Sprouts", desc: "Steamed moong sprouts with lemon and pepper.", img: F('sprouts,healthy'), cal: 140, p: 10, c: 18, f: 2, tags: ["Folate"], notes: "Steam 3 minutes — still crunchy." },
+      { time: "Dinner", title: "Mixed Soup + Omelette", desc: "Mixed vegetable soup + 2-egg veggie omelette.", img: F('soup,omelette,healthy'), cal: 400, p: 22, c: 28, f: 20, tags: ["Light, warm"], notes: "Clear broth — no cream or cornstarch." },
+      { time: "Bedtime", title: "Herbal Tea", desc: "Tulsi or chamomile, unsweetened.", img: F('herbal-tea'), cal: 5, p: 0, c: 1, f: 0, tags: ["Calming"], notes: "Skip honey close to bed." }
+    ],
+    d8: [
+      { time: "Breakfast", title: "Oats Upma + Omelette", desc: "Vegetable oats upma + 2-egg omelette.", img: F('upma,oats,breakfast'), cal: 440, p: 22, c: 48, f: 16, tags: ["Soluble fiber"], notes: "Rolled oats, not instant." },
+      { time: "Mid-morning", title: "Mosambi", desc: "1 sweet lime.", img: F('mosambi,citrus'), cal: 65, p: 1, c: 16, f: 0, tags: ["Vitamin C"], notes: "Whole fruit, seeds discarded." },
+      { time: "Lunch", title: "Red Rice + Palak Dal", desc: "Red rice + palak dal + beans poriyal + buttermilk.", img: F('dal,rice,palak'), cal: 530, p: 22, c: 78, f: 13, tags: ["Iron-rich"], notes: "Spinach + toor dal pressure cooked together." },
+      { time: "Snack", title: "Roasted Kadalai", desc: "A fistful of roasted chana.", img: F('roasted-chickpeas'), cal: 130, p: 7, c: 18, f: 2, tags: ["Plant protein"], notes: "Dry roast until crisp." },
+      { time: "Dinner", title: "Kambu Dosai + Kurma", desc: "2 pearl millet dosai + low-oil veg kurma.", img: F('dosa,curry'), cal: 420, p: 15, c: 58, f: 12, tags: ["Pearl millet"], notes: "Kurma with minimal coconut." },
+      { time: "Bedtime", title: "Turmeric Milk", desc: "Golden milk with black pepper.", img: F('golden-milk,turmeric'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "Low-fat milk." }
+    ],
+    d9: [
+      { time: "Breakfast", title: "Wheat Dosai + Chutney", desc: "2 wheat dosai + mint chutney + 1 boiled egg.", img: F('dosa,chutney,tamil'), cal: 420, p: 18, c: 56, f: 12, tags: ["Whole wheat"], notes: "Chutney with mint, coriander, coconut, green chilli." },
+      { time: "Mid-morning", title: "Guava", desc: "1 whole guava with skin.", img: F('guava'), cal: 70, p: 2, c: 16, f: 1, tags: ["Fiber"], notes: "Firm green-pink variety." },
+      { time: "Lunch", title: "Samai Rice + Pumpkin Kootu", desc: "Samai + parangikkai kootu + carrot poriyal + curd.", img: F('tamil-meal,curry'), cal: 510, p: 18, c: 80, f: 11, tags: ["Little millet"], notes: "Yellow pumpkin + toor dal kootu." },
+      { time: "Snack", title: "Almonds + Green Tea", desc: "10 almonds with green tea.", img: F('almonds,tea'), cal: 120, p: 4, c: 4, f: 11, tags: ["Vitamin E"], notes: "Soaked almonds for better absorption." },
+      { time: "Dinner", title: "Ragi Roti + Dal", desc: "2 ragi roti + moong dal + cucumber raita.", img: F('roti,dal,indian'), cal: 430, p: 18, c: 62, f: 10, tags: ["Finger millet"], notes: "Ragi roti rolled thin, tawa cooked." },
+      { time: "Bedtime", title: "Cinnamon Water", desc: "Warm water with Ceylon cinnamon.", img: F('cinnamon,tea'), cal: 5, p: 0, c: 1, f: 0, tags: ["Blood sugar"], notes: "¼ tsp in warm water." }
+    ],
+    d10: [
+      { time: "Breakfast", title: "Moong Dal Cheela + Curd", desc: "2 moong dal cheela with onion, coriander + small bowl curd.", img: F('cheela,pancake,indian'), cal: 420, p: 22, c: 48, f: 14, tags: ["Plant protein"], notes: "Soaked moong dal blended to batter. Thin pancakes." },
+      { time: "Mid-morning", title: "Apple", desc: "1 whole apple with skin.", img: F('apple'), cal: 95, p: 1, c: 25, f: 0, tags: ["Pectin"], notes: "Eat with skin." },
+      { time: "Lunch", title: "Red Rice + Keerai Masiyal", desc: "Red rice + arai keerai masiyal + rasam + curd.", img: F('spinach,rice,tamil'), cal: 500, p: 18, c: 80, f: 10, tags: ["Iron", "Folate"], notes: "Keerai lightly mashed with tempering." },
+      { time: "Snack", title: "Boiled Egg + Cucumber", desc: "1 boiled egg with cucumber sticks.", img: F('boiled-egg,cucumber'), cal: 110, p: 8, c: 6, f: 6, tags: ["High protein"], notes: "Season with cracked pepper." },
+      { time: "Dinner", title: "Palak Paneer + Phulka", desc: "Palak paneer (low cream) + 2 multigrain phulka.", img: F('palak-paneer,phulka'), cal: 460, p: 24, c: 44, f: 20, tags: ["High protein"], notes: "Blanch spinach, minimal cream, 80g paneer." },
+      { time: "Bedtime", title: "Tulsi Tea", desc: "Fresh tulsi leaf tea.", img: F('tulsi,tea'), cal: 5, p: 0, c: 1, f: 0, tags: ["Adaptogenic"], notes: "Fresh leaves, steep 4 min." }
+    ],
+    d11: [
+      { time: "Breakfast", title: "Vegetable Upma + Egg", desc: "Samai rava upma with vegetables + 1 boiled egg.", img: F('upma,vegetables,breakfast'), cal: 430, p: 18, c: 58, f: 13, tags: ["Millet rava"], notes: "Carrot, beans, peas in upma." },
+      { time: "Mid-morning", title: "Pear", desc: "1 ripe pear.", img: F('pear,fruit'), cal: 100, p: 1, c: 27, f: 0, tags: ["Soluble fiber"], notes: "With skin." },
+      { time: "Lunch", title: "Quinoa Vegetable Biryani", desc: "Quinoa biryani with mixed vegetables + cucumber raita.", img: F('biryani,quinoa,rice'), cal: 540, p: 20, c: 80, f: 14, tags: ["Complete protein"], notes: "Quinoa cooked 1:2 with water, mild spices." },
+      { time: "Snack", title: "Kadalai Sundal", desc: "Boiled chana tempered.", img: F('sundal'), cal: 160, p: 9, c: 22, f: 3, tags: ["Traditional"], notes: "Mustard, curry leaf, lime." },
+      { time: "Dinner", title: "Dal Khichdi + Raita", desc: "Moong dal khichdi with vegetables + cucumber raita.", img: F('khichdi,dal'), cal: 420, p: 18, c: 62, f: 10, tags: ["One pot"], notes: "Moong dal + rice 1:1. Gentle on gut." },
+      { time: "Bedtime", title: "Turmeric Milk", desc: "Golden milk with black pepper.", img: F('turmeric-milk'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "A pinch of nutmeg." }
+    ],
+    d12: [
+      { time: "Breakfast", title: "Scrambled Eggs + Toast", desc: "2 eggs scrambled with spinach + 1 multigrain toast.", img: F('scrambled-eggs,toast'), badge: "High protein", cal: 380, p: 22, c: 28, f: 20, tags: ["Choline"], notes: "Low heat, 1 tsp olive oil, spinach at end." },
+      { time: "Mid-morning", title: "Orange", desc: "1 whole orange.", img: F('orange,fruit'), cal: 65, p: 1, c: 16, f: 0, tags: ["Vitamin C"], notes: "Whole fruit." },
+      { time: "Lunch", title: "Varagu Lemon Rice", desc: "Millet lemon rice + rasam + pavakkai poriyal + curd.", img: F('lemon-rice,tamil-food'), cal: 520, p: 17, c: 78, f: 15, tags: ["Kodo millet"], notes: "Tempered with peanuts, chana dal, curry leaves." },
+      { time: "Snack", title: "Makhana + Tea", desc: "Roasted makhana with green tea.", img: F('makhana'), cal: 110, p: 4, c: 22, f: 1, tags: ["Magnesium"], notes: "Dry roast with salt and pepper." },
+      { time: "Dinner", title: "Ragi Semiya Upma", desc: "Ragi vermicelli upma + vegetables + 1 egg.", img: F('vermicelli,upma'), cal: 420, p: 18, c: 58, f: 12, tags: ["Finger millet"], notes: "Dry roast vermicelli first." },
+      { time: "Bedtime", title: "Lemon Water", desc: "Warm water with lemon.", img: F('lemon-water'), cal: 8, p: 0, c: 2, f: 0, tags: ["Hydrating"], notes: "Fresh lemon." }
+    ],
+    d13: [
+      { time: "Breakfast", title: "Ragi Idli + Chutney", desc: "3 ragi-mixed idli + coconut-mint chutney + sambar.", img: F('idli,chutney'), cal: 400, p: 14, c: 62, f: 8, tags: ["Fermented", "Calcium"], notes: "Ragi in last hour of fermentation." },
+      { time: "Mid-morning", title: "Papaya", desc: "1 cup papaya.", img: F('papaya'), cal: 60, p: 1, c: 15, f: 0, tags: ["Folate"], notes: "Ripe only." },
+      { time: "Lunch", title: "Hand-Pounded Rice + Usili", desc: "Hand-pounded rice + paruppu usili + pepper rasam + curd.", img: F('tamil-thali,rice'), badge: "Protein-rich", cal: 570, p: 26, c: 78, f: 15, tags: ["Complete"], notes: "Usili = steamed toor dal + beans crumbled." },
+      { time: "Snack", title: "Moong Sprouts", desc: "Steamed sprouts with lemon.", img: F('moong-sprouts'), cal: 140, p: 10, c: 18, f: 2, tags: ["Folate"], notes: "Light steam, finish with lemon." },
+      { time: "Dinner", title: "Kambu Koozh + Egg", desc: "Pearl millet porridge with buttermilk + 1 egg.", img: F('porridge,millet'), cal: 400, p: 18, c: 56, f: 12, tags: ["Cooling"], notes: "Serve cool, traditional Tamil staple." },
+      { time: "Bedtime", title: "Herbal Tea", desc: "Chamomile or tulsi.", img: F('chamomile,herbal'), cal: 5, p: 0, c: 1, f: 0, tags: ["Calming"], notes: "Steep 4 min." }
+    ],
+    d14: [
+      { time: "Breakfast", title: "Veg Uttapam + Omelette", desc: "Multigrain uttapam with veggies + egg-white omelette.", img: F('uttapam,egg'), cal: 440, p: 24, c: 52, f: 14, tags: ["Fermented"], notes: "Top batter before cooking." },
+      { time: "Mid-morning", title: "Pomegranate", desc: "½ cup pomegranate.", img: F('pomegranate'), cal: 75, p: 1, c: 18, f: 1, tags: ["Iron"], notes: "De-seed in water." },
+      { time: "Lunch", title: "Brown Rice + Mor Kuzhambu", desc: "Brown rice + mor kuzhambu + beetroot poriyal + keerai.", img: F('indian-meal,curry'), cal: 530, p: 18, c: 82, f: 12, tags: ["Probiotic"], notes: "Mor kuzhambu = buttermilk gravy." },
+      { time: "Snack", title: "Almond Milk + Nuts", desc: "Unsweetened almond milk + 5 almonds.", img: F('almond-milk,nuts'), cal: 130, p: 5, c: 8, f: 10, tags: ["Vitamin E"], notes: "Homemade ideal." },
+      { time: "Dinner", title: "Keerai Kootu + Phulka", desc: "Keerai kootu + 2 phulka + onion-tomato salad.", img: F('spinach,curry,roti'), cal: 420, p: 19, c: 58, f: 11, tags: ["Iron", "Folate"], notes: "Dal + greens kootu." },
+      { time: "Bedtime", title: "Warm Water", desc: "Plain warm water.", img: F('water'), cal: 0, p: 0, c: 0, f: 0, tags: ["Hydration"], notes: "Body temperature." }
+    ],
+    d15: [
+      { time: "Breakfast", title: "Mixed Millet Dosai + Egg", desc: "2 mixed millet dosai + tomato chutney + 1 egg.", img: F('dosa,millet,tamil'), badge: "Celebration", cal: 440, p: 20, c: 54, f: 15, tags: ["Mixed millets"], notes: "Varagu, samai, thinai blend." },
+      { time: "Mid-morning", title: "Seasonal Fruit", desc: "1 cup of any seasonal fruit.", img: F('fresh-fruit,bowl'), cal: 80, p: 1, c: 20, f: 0, tags: ["Seasonal"], notes: "Rotate fruit for micronutrient variety." },
+      { time: "Lunch", title: "Thali Platter", desc: "Red rice + sambar + rasam + 2 poriyal + curd + papad.", img: F('south-indian-thali'), badge: "Celebration", cal: 580, p: 24, c: 85, f: 14, tags: ["Complete"], notes: "Full traditional thali. Papad roasted, not fried." },
+      { time: "Snack", title: "Filter Coffee + Nuts", desc: "Unsweetened filter coffee + 5 almonds.", img: F('coffee,almonds'), cal: 120, p: 4, c: 6, f: 10, tags: ["Treat"], notes: "Half milk, no sugar. Only if coffee is tolerated." },
+      { time: "Dinner", title: "Vegetable Soup + Paneer", desc: "Clear vegetable soup + grilled paneer skewers.", img: F('paneer,soup'), cal: 400, p: 24, c: 22, f: 22, tags: ["Light"], notes: "Day 15 reset — light before starting cycle again." },
+      { time: "Bedtime", title: "Turmeric Milk", desc: "Anti-inflammatory close to the plan.", img: F('golden-milk'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "Celebrate completing 15 days." }
+    ]
+  };
+
+  const powerFoods = [
+    { name: "Murungai Keerai", note: "Folate, iron, calcium.", img: F('drumstick-leaves,greens') },
+    { name: "Methi Seeds", note: "Insulin sensitivity. 1 tsp soaked.", img: F('fenugreek-seeds,spices') },
+    { name: "Flax Seeds", note: "Omega-3 and fiber daily.", img: F('flax-seeds,seeds') },
+    { name: "Pumpkin Seeds", note: "Zinc and magnesium.", img: F('pumpkin-seeds,seeds') },
+    { name: "Whole Eggs", note: "Choline, B12, protein.", img: F('eggs,brown-eggs') },
+    { name: "Curd & Buttermilk", note: "Probiotics + protein.", img: F('yogurt,curd,bowl') },
+    { name: "Cinnamon", note: "Blood sugar regulation.", img: F('cinnamon,spice') },
+    { name: "Turmeric", note: "Anti-inflammatory.", img: F('turmeric,spice') },
+    { name: "Moong Sprouts", note: "Plant protein and folate.", img: F('mung-sprouts,sprouts') },
+    { name: "Gingelly Oil", note: "Clean cooking fat.", img: F('sesame-oil,sesame') }
+  ];
+
+  const dayNames = { d1: "Day 1", d2: "Day 2", d3: "Day 3", d4: "Day 4", d5: "Day 5", d6: "Day 6", d7: "Day 7", d8: "Day 8", d9: "Day 9", d10: "Day 10", d11: "Day 11", d12: "Day 12", d13: "Day 13", d14: "Day 14", d15: "Day 15" };
+  const dayOrder = ["d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","d13","d14","d15"];
+
+  // ============ IMAGE WITH FALLBACK ============
+  // Labeled gradient fallback when photo fails to load
+  const FALLBACKS = [
+    'linear-gradient(135deg,#e6ccb2 0%,#c4a079 100%)',
+    'linear-gradient(135deg,#d5c9a8 0%,#a6986e 100%)',
+    'linear-gradient(135deg,#e3d9c1 0%,#b3a178 100%)',
+    'linear-gradient(135deg,#c7b895 0%,#8a7852 100%)'
+  ];
+  function safeImg(src, alt) {
+    const bg = FALLBACKS[Math.floor(Math.random() * FALLBACKS.length)].replace(/"/g, '&quot;');
+    return `<img src="${src}" alt="${alt}" loading="lazy"
+      onload="this.classList.add('loaded')"
+      onerror="this.style.display='none'; this.parentElement.style.background='${bg}'; this.parentElement.insertAdjacentHTML('beforeend','<div style=&quot;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-style:italic;color:#fff;font-size:18px;text-shadow:0 2px 8px rgba(0,0,0,0.3);padding:16px;text-align:center;line-height:1.3;&quot;>${alt}</div>');" />`;
+  }
+
+  // ============ RENDER DAY TABS ============
+  const tabsEl = document.getElementById('dayTabs');
+  dayOrder.forEach((d, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'day-tab' + (i === 0 ? ' active' : '');
+    btn.dataset.day = d;
+    btn.textContent = dayNames[d];
+    tabsEl.appendChild(btn);
+  });
+
+  // ============ RENDER MEALS ============
+  function animateNumber(el, from, to, duration=500) {
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(from + (to - from) * eased) + (el.dataset.suffix || '');
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  let prevTotals = { cal: 0, p: 0, c: 0, f: 0 };
+
+  function renderDay(day) {
+    const grid = document.getElementById('mealGrid');
+    const totals = meals[day].reduce((a, m) => ({
+      cal: a.cal + m.cal, p: a.p + m.p, c: a.c + m.c, f: a.f + m.f
+    }), { cal: 0, p: 0, c: 0, f: 0 });
+
+    document.getElementById('dayLabel').textContent = dayNames[day];
+    const totalsEl = document.getElementById('dayTotals');
+    totalsEl.innerHTML = `
+      <div><strong data-k="cal"></strong>calories</div>
+      <div><strong data-k="p" data-suffix="g"></strong>protein</div>
+      <div><strong data-k="c" data-suffix="g"></strong>carbs</div>
+      <div><strong data-k="f" data-suffix="g"></strong>fat</div>
+    `;
+
+    totalsEl.classList.add('flash');
+    setTimeout(() => totalsEl.classList.remove('flash'), 600);
+
+    ['cal','p','c','f'].forEach(k => {
+      const el = totalsEl.querySelector(`[data-k="${k}"]`);
+      if (k !== 'cal') el.dataset.suffix = 'g';
+      animateNumber(el, prevTotals[k], totals[k], 600);
+    });
+    prevTotals = totals;
+
+    grid.innerHTML = meals[day].map((m, i) => `
+      <article class="meal-card reveal ${i < 3 ? 'd'+i : ''}" data-day="${day}" data-idx="${i}">
+        <div class="meal-visual">
+          ${m.badge ? `<span class="badge">${m.badge}</span>` : ''}
+          <span class="time-chip">${m.time}</span>
+          ${safeImg(m.img, m.title)}
+        </div>
+        <div class="meal-body">
+          <h4 class="meal-title">${m.title}</h4>
+          <p class="meal-desc">${m.desc}</p>
+          <div class="meal-macros">
+            <span><strong>${m.cal}</strong>CAL</span>
+            <span><strong>${m.p}g</strong>PROT</span>
+            <span><strong>${m.c}g</strong>CARB</span>
+            <span><strong>${m.f}g</strong>FAT</span>
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    // Re-trigger reveal on new cards
+    requestAnimationFrame(() => {
+      grid.querySelectorAll('.meal-card').forEach(c => c.classList.add('in'));
+    });
+
+    // Click/tap handlers
+    grid.querySelectorAll('.meal-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const d = card.dataset.day, i = +card.dataset.idx;
+        openSheet(meals[d][i]);
+      });
+    });
+  }
+
+  // ============ DAY TAB HANDLERS ============
+  document.querySelectorAll('.day-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderDay(tab.dataset.day);
+      tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+  });
+
+  // ============ SWIPE SUPPORT ============
+  let touchStartX = 0, touchStartY = 0;
+  const planEl = document.getElementById('plan');
+  planEl.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  planEl.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 2) {
+      const active = document.querySelector('.day-tab.active');
+      const idx = dayOrder.indexOf(active.dataset.day);
+      const next = dx < 0 ? idx + 1 : idx - 1;
+      if (next >= 0 && next < dayOrder.length) {
+        document.querySelector(`[data-day="${dayOrder[next]}"]`).click();
+      }
+    }
+  }, { passive: true });
+
+  // ============ RENDER POWER FOODS ============
+  const foodsEl = document.getElementById('foodsGrid');
+  foodsEl.innerHTML = powerFoods.map((f, i) => `
+    <div class="food-tile reveal ${i < 3 ? 'd'+i : ''}">
+      <div class="food-visual">${safeImg(f.img, f.name)}</div>
+      <div class="food-body">
+        <h5>${f.name}</h5>
+        <p>${f.note}</p>
+      </div>
+    </div>
+  `).join('');
+
+  // ============ SHEET (MEAL DETAIL) ============
+  const sheet = document.getElementById('sheet');
+  const overlay = document.getElementById('sheetOverlay');
+
+  function openSheet(m) {
+    document.getElementById('sheetImg').src = m.img;
+    document.getElementById('sheetImg').alt = m.title;
+    document.getElementById('sheetTime').textContent = m.time;
+    document.getElementById('sheetTitle').textContent = m.title;
+    document.getElementById('sheetDesc').textContent = m.desc;
+    document.getElementById('sMCal').textContent = m.cal;
+    document.getElementById('sMP').textContent = m.p + 'g';
+    document.getElementById('sMC').textContent = m.c + 'g';
+    document.getElementById('sMF').textContent = m.f + 'g';
+    document.getElementById('sheetTags').innerHTML = m.tags.map(t => `<span class="sheet-tag">${t}</span>`).join('');
+    document.getElementById('sheetNotes').textContent = m.notes;
+    sheet.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet() {
+    sheet.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('sheetClose').addEventListener('click', closeSheet);
+  overlay.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+  // Drag-to-close on sheet handle
+  let dragStartY = 0, dragOffset = 0, dragging = false;
+  sheet.addEventListener('touchstart', e => {
+    if (sheet.scrollTop > 0) return;
+    dragStartY = e.touches[0].clientY;
+    dragging = true;
+  }, { passive: true });
+  sheet.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    dragOffset = e.touches[0].clientY - dragStartY;
+    if (dragOffset > 0) {
+      sheet.style.transform = `translateY(${dragOffset}px)`;
+      sheet.style.transition = 'none';
+    }
+  }, { passive: true });
+  sheet.addEventListener('touchend', () => {
+    if (!dragging) return;
+    sheet.style.transition = '';
+    if (dragOffset > 100) {
+      closeSheet();
+    } else {
+      sheet.style.transform = '';
+    }
+    dragOffset = 0;
+    dragging = false;
+  });
+
+  // ============ SCROLL PROGRESS + NAV SHADOW + FAB ============
+  const nav = document.getElementById('topnav');
+  const fab = document.getElementById('fab');
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    progress.style.width = (scrolled * 100) + '%';
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+    const inPlan = document.getElementById('plan').getBoundingClientRect();
+    const showFab = window.scrollY > 400 && (inPlan.top > window.innerHeight || inPlan.bottom < 0);
+    fab.classList.toggle('show', showFab);
+  }, { passive: true });
+
+  // ============ REVEAL ON SCROLL ============
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ============ INITIAL RENDER ============
+  renderDay('d1');
+</script>
+
+</body>
+</html>
