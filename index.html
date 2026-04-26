@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0f3d2e" />
-<title>Nourish — 15-Day Tamil Diet Plan</title>
+<title>Nourish — 14-Day Tamil PCOD Weight Loss Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" />
@@ -443,6 +443,66 @@
   }
   .lifestyle-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
 
+  /* ========== AVOID LIST ========== */
+  .avoid-grid {
+    display: grid; grid-template-columns: 1fr; gap: 12px;
+  }
+  .avoid-card {
+    background: var(--card); border-radius: var(--radius);
+    border: 1px solid var(--border-soft);
+    padding: 18px 20px;
+    display: grid; grid-template-columns: 24px 1fr; gap: 14px;
+    align-items: start;
+  }
+  .avoid-card .x {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #f6dcd2; color: #a83a1a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; line-height: 1;
+    flex-shrink: 0;
+  }
+  .avoid-card h5 {
+    font-family: 'Fraunces', serif; font-size: 16px; font-weight: 500;
+    margin-bottom: 4px; letter-spacing: -0.01em;
+  }
+  .avoid-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+
+  /* ========== TIMELINE ========== */
+  .timeline {
+    position: relative;
+    display: grid; grid-template-columns: 1fr; gap: 20px;
+    padding-left: 0;
+  }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 11px; top: 6px; bottom: 6px; width: 2px;
+    background: var(--border);
+  }
+  .timeline-row {
+    display: grid; grid-template-columns: 24px 1fr; gap: 18px;
+    align-items: start;
+  }
+  .timeline-dot {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 11px; font-weight: 600;
+    z-index: 1; position: relative;
+  }
+  .timeline-card {
+    background: var(--card); border: 1px solid var(--border-soft);
+    border-radius: var(--radius); padding: 16px 20px;
+  }
+  .timeline-week {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px;
+    color: var(--accent); font-weight: 600; margin-bottom: 4px;
+  }
+  .timeline-card h4 {
+    font-family: 'Fraunces', serif; font-size: 18px; font-weight: 500;
+    margin-bottom: 4px; letter-spacing: -0.01em;
+  }
+  .timeline-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+
   /* ========== DISCLAIMER ========== */
   .disclaimer-box {
     background: #fff7e6; border: 1px solid #f0e0b6; color: #6b5520;
@@ -501,6 +561,7 @@
     .meal-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
     .foods-scroll { grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .lifestyle-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .avoid-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
     .footer-top { grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
     footer ul { grid-template-columns: 1fr; gap: 10px; }
     .footer-bottom { flex-direction: row; justify-content: space-between; }
@@ -525,7 +586,8 @@
     .section-head p { font-size: 16px; max-width: 480px; }
     .meal-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .foods-scroll { grid-template-columns: repeat(5, 1fr); gap: 18px; }
-    .lifestyle-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .lifestyle-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .avoid-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .day-tabs-wrap { top: 70px; margin: 0 -40px 24px; padding: 14px 40px 10px; }
     .swap-row { padding: 20px 28px; grid-template-columns: 1fr 50px 1fr; gap: 0; }
     .swap-row .from { font-size: 15px; }
@@ -556,10 +618,11 @@
 <nav class="top" id="topnav">
   <div class="logo">nourish</div>
   <div class="links">
-    <a href="#plan">The plan</a>
+    <a href="#plan">14-day plan</a>
     <a href="#rhythm">Rhythm</a>
     <a href="#foods">Foods</a>
-    <a href="#lifestyle">Lifestyle</a>
+    <a href="#avoid">Avoid</a>
+    <a href="#timeline">Timeline</a>
   </div>
   <a href="#plan" class="btn-pill">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -569,10 +632,10 @@
 
 <!-- HERO -->
 <header class="hero">
-  <div class="hero-eyebrow reveal">Eggitarian · Tamil Nadu · PCOD-friendly</div>
-  <h1 class="reveal d1">Everyday food,<br/><em>thoughtfully balanced.</em></h1>
+  <div class="hero-eyebrow reveal">14-day PCOD plan · Eggitarian · Tamil Nadu</div>
+  <h1 class="reveal d1">Tamil staples,<br/><em>built for PCOD.</em></h1>
   <p class="hero-sub reveal d2">
-    A simple, delicious weekly plan built around Tamil staples — millets, greens, dals, eggs — with lower glycemic load and higher protein. Easy to cook, easy to follow, kind to your body.
+    A 14-day weight-loss plan tuned for PCOD — low glycemic load, protein at every meal, millets and greens at the center. Familiar Tamil cooking, just rebalanced for hormones, insulin, and a steady drop on the scale.
   </p>
 
   <div class="hero-image-wrap reveal d3">
@@ -584,15 +647,15 @@
   <div class="hero-meta">
     <div class="block reveal">
       <div class="label">Why this plan works</div>
-      <div class="desc">Low glycemic load, protein at every meal, greens 4–5× a week, a 12-hour overnight fast. No crash diet — sustainable, familiar, flavorful.</div>
+      <div class="desc">Built for a 63 kg start, 5 ft frame, BMI 27.1. Insulin-friendly carbs, protein anchors, greens 5× a week, 12-hour overnight fast. Target: 53–55 kg over 4–5 months.</div>
     </div>
     <div class="block reveal d1">
-      <div class="hero-stat">1500–1700</div>
+      <div class="hero-stat">1,400–1,500</div>
       <div class="hero-stat-label">Kcal / day</div>
     </div>
     <div class="block reveal d2">
-      <div class="hero-stat">6</div>
-      <div class="hero-stat-label">Meals / snacks daily</div>
+      <div class="hero-stat">7</div>
+      <div class="hero-stat-label">Touch-points daily</div>
     </div>
   </div>
 </header>
@@ -608,13 +671,13 @@
   </div>
   <div class="rhythm-wrap reveal d1">
     <div class="rhythm">
-      <div class="rhythm-cell"><div class="rhythm-time">6:30 AM</div><div class="rhythm-meal">Methi water</div><div class="rhythm-note">Insulin sensitivity</div></div>
-      <div class="rhythm-cell"><div class="rhythm-time">8:30 AM</div><div class="rhythm-meal">Breakfast</div><div class="rhythm-note">Protein + fiber</div></div>
-      <div class="rhythm-cell"><div class="rhythm-time">11:00 AM</div><div class="rhythm-meal">Fruit</div><div class="rhythm-note">Micronutrients</div></div>
-      <div class="rhythm-cell"><div class="rhythm-time">1:30 PM</div><div class="rhythm-meal">Lunch</div><div class="rhythm-note">Largest meal</div></div>
-      <div class="rhythm-cell"><div class="rhythm-time">4:30 PM</div><div class="rhythm-meal">Snack</div><div class="rhythm-note">Light protein</div></div>
-      <div class="rhythm-cell"><div class="rhythm-time">7:30 PM</div><div class="rhythm-meal">Dinner</div><div class="rhythm-note">Easy to digest</div></div>
-      <div class="rhythm-cell"><div class="rhythm-time">10:00 PM</div><div class="rhythm-meal">Bedtime</div><div class="rhythm-note">Turmeric milk</div></div>
+      <div class="rhythm-cell"><div class="rhythm-time">6:30 AM</div><div class="rhythm-meal">Morning drink</div><div class="rhythm-note">Methi · cinnamon · jeera</div></div>
+      <div class="rhythm-cell"><div class="rhythm-time">8–9 AM</div><div class="rhythm-meal">Breakfast</div><div class="rhythm-note">~350 kcal · protein anchor</div></div>
+      <div class="rhythm-cell"><div class="rhythm-time">11:30 AM</div><div class="rhythm-meal">Mid-morning</div><div class="rhythm-note">~100 kcal · fruit or nuts</div></div>
+      <div class="rhythm-cell"><div class="rhythm-time">1–2 PM</div><div class="rhythm-meal">Lunch</div><div class="rhythm-note">~450 kcal · largest meal</div></div>
+      <div class="rhythm-cell"><div class="rhythm-time">4:30 PM</div><div class="rhythm-meal">Evening snack</div><div class="rhythm-note">~150 kcal · sundal · sprouts</div></div>
+      <div class="rhythm-cell"><div class="rhythm-time">7–8 PM</div><div class="rhythm-meal">Dinner</div><div class="rhythm-note">~350 kcal · lightest, by 8 PM</div></div>
+      <div class="rhythm-cell"><div class="rhythm-time">9:30 PM</div><div class="rhythm-meal">Bedtime</div><div class="rhythm-note">Turmeric milk · herbal tea</div></div>
     </div>
   </div>
 </section>
@@ -624,10 +687,10 @@
   <div class="inner">
     <div class="section-head reveal">
       <div>
-        <div class="eyebrow">15-day plan</div>
+        <div class="eyebrow">14-day plan</div>
         <h2>Tap a day. Tap a meal.</h2>
       </div>
-      <p>Swipe through 15 days of balanced meals. Tap any card for ingredients, prep notes, and the full macro breakdown.</p>
+      <p>Swipe through 14 days of PCOD-friendly meals — millet-led carbs, an egg or dal at every plate, greens 5× a week. Tap any card for prep notes and the full macro breakdown.</p>
     </div>
 
     <div class="day-tabs-wrap">
@@ -666,14 +729,14 @@
       <p>Same rhythm, same flavors, better outcomes. Keeps the plan sustainable inside a Tamil household.</p>
     </div>
     <div class="swaps reveal d1">
-      <div class="swap-row"><div class="from">White rice every meal</div><div class="arrow">→</div><div class="to">Red rice or millet rice, 4 days/week</div></div>
-      <div class="swap-row"><div class="from">White-rice idli</div><div class="arrow">→</div><div class="to">Batter mixed with ragi or oats</div></div>
+      <div class="swap-row"><div class="from">White rice every meal</div><div class="arrow">→</div><div class="to">Red rice, hand-pounded rice, millets</div></div>
       <div class="swap-row"><div class="from">4–5 idlis alone</div><div class="arrow">→</div><div class="to">2–3 idlis + 1 boiled egg</div></div>
-      <div class="swap-row"><div class="from">Sugar in coffee</div><div class="arrow">→</div><div class="to">Cinnamon, or skip sweetener</div></div>
+      <div class="swap-row"><div class="from">Sugar in coffee</div><div class="arrow">→</div><div class="to">Cinnamon, or skip entirely</div></div>
       <div class="swap-row"><div class="from">Rava upma</div><div class="arrow">→</div><div class="to">Millet upma or oats upma</div></div>
       <div class="swap-row"><div class="from">Ghee dosai daily</div><div class="arrow">→</div><div class="to">Plain dosai with gingelly oil</div></div>
       <div class="swap-row"><div class="from">Bakery rusk with tea</div><div class="arrow">→</div><div class="to">Roasted chana or nuts</div></div>
-      <div class="swap-row"><div class="from">Maida snacks</div><div class="arrow">→</div><div class="to">Sundal, sprouts, makhana</div></div>
+      <div class="swap-row"><div class="from">Payasam / sweets</div><div class="arrow">→</div><div class="to">2 dates + 4 almonds (occasional)</div></div>
+      <div class="swap-row"><div class="from">Sambar rice + ghee</div><div class="arrow">→</div><div class="to">Sambar rice + 1 tsp gingelly + keerai</div></div>
       <div class="swap-row"><div class="from">Packaged juice</div><div class="arrow">→</div><div class="to">Buttermilk or coconut water</div></div>
     </div>
   </div>
@@ -692,32 +755,119 @@
     <div class="lifestyle-card reveal">
       <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
       <h4>7.5–9 hrs sleep</h4>
-      <p>Lights out before 11 PM. Poor sleep worsens insulin resistance.</p>
+      <p>Lights out by 11 PM. Poor sleep worsens insulin resistance — directly tied to PCOD.</p>
     </div>
     <div class="lifestyle-card reveal d1">
       <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.5"/><path d="M9 20l3-6 3 6M8 10l4 2 4-2M9 14h6"/></svg></div>
-      <h4>30–45 min / day</h4>
-      <p>Brisk walking or surya namaskar. Strength training 3×/week.</p>
+      <h4>Walk 30–45 min</h4>
+      <p>Brisk walk daily. Move post-meals to flatten glucose spikes.</p>
     </div>
     <div class="lifestyle-card reveal d2">
-      <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2 2 4 2 6 0s4-2 6 0 4 2 6 0M3 18c2 2 4 2 6 0s4-2 6 0 4 2 6 0M3 6c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/></svg></div>
-      <h4>10 min pranayama</h4>
-      <p>Nadi shodhana or meditation. High cortisol disrupts hormones.</p>
+      <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19V5l12 7-12 7z"/></svg></div>
+      <h4>Strength 3×/week</h4>
+      <p>Non-negotiable for PCOD. Builds muscle that burns insulin even at rest.</p>
     </div>
     <div class="lifestyle-card reveal">
-      <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></div>
-      <h4>Morning sun</h4>
-      <p>15–20 minutes for vitamin D. Mood and metabolism.</p>
+      <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2 2 4 2 6 0s4-2 6 0 4 2 6 0M3 18c2 2 4 2 6 0s4-2 6 0 4 2 6 0M3 6c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/></svg></div>
+      <h4>10 min pranayama</h4>
+      <p>Nadi shodhana or bhramari. Lowers cortisol — which lowers androgens.</p>
     </div>
     <div class="lifestyle-card reveal d1">
+      <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></div>
+      <h4>Morning sun</h4>
+      <p>15–20 minutes for vitamin D. Most PCOD profiles run deficient.</p>
+    </div>
+    <div class="lifestyle-card reveal d2">
       <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
       <h4>2.5–3 L water</h4>
       <p>Plain water, buttermilk, herbal teas. Limit coffee to 1/day.</p>
     </div>
-    <div class="lifestyle-card reveal d2">
+    <div class="lifestyle-card reveal">
+      <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+      <h4>Track your cycle</h4>
+      <p>Log periods, ovulation, weight weekly. Pattern emerges by month 2.</p>
+    </div>
+    <div class="lifestyle-card reveal d1">
       <div class="lifestyle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
       <h4>80% adherence</h4>
-      <p>Consistency beats perfection. Give it 10–12 weeks.</p>
+      <p>Consistency beats perfection. Give it 10–12 weeks before judging.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AVOID LIST -->
+<section class="wide" id="avoid" style="background: var(--bg-alt);">
+  <div class="inner">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Foods to avoid</div>
+        <h2>The list of <em style="font-family:'Fraunces',serif;font-style:italic;color:var(--accent);">no</em>.</h2>
+      </div>
+      <p>Cut these and the rest of the plan does its job. None of them are essential — and most are easier to drop than you think.</p>
+    </div>
+    <div class="avoid-grid">
+      <div class="avoid-card reveal"><div class="x">✕</div><div><h5>White carbs</h5><p>Maida, parotta, naan, white bread, biscuits, cake — all spike insulin hard.</p></div></div>
+      <div class="avoid-card reveal d1"><div class="x">✕</div><div><h5>Fried snacks</h5><p>Bonda, vada, bajji, murukku, chips, samosa. Inflammatory oils, refined flour.</p></div></div>
+      <div class="avoid-card reveal d2"><div class="x">✕</div><div><h5>Sweets</h5><p>Mysore pak, halwa, laddu, payasam — sugar bombs that worsen insulin resistance.</p></div></div>
+      <div class="avoid-card reveal"><div class="x">✕</div><div><h5>Sugary drinks</h5><p>Soft drinks, packaged juice, sweetened tea/coffee. Liquid sugar bypasses satiety.</p></div></div>
+      <div class="avoid-card reveal d1"><div class="x">✕</div><div><h5>Excess starch</h5><p>Sabudana, instant noodles, processed cereals. High GI, low nutrient density.</p></div></div>
+      <div class="avoid-card reveal d2"><div class="x">✕</div><div><h5>White rice overload</h5><p>One meal a day max — and a smaller portion. Replace with millets and red rice.</p></div></div>
+      <div class="avoid-card reveal"><div class="x">✕</div><div><h5>Excess coconut chutney</h5><p>Cap at 1–2 tbsp per serving. Watch the saturated fat creep.</p></div></div>
+      <div class="avoid-card reveal d1"><div class="x">✕</div><div><h5>Cooking oil &gt; 3 tsp/day</h5><p>Total ceiling across all meals. Stick to gingelly + groundnut.</p></div></div>
+      <div class="avoid-card reveal d2"><div class="x">✕</div><div><h5>Late dinner</h5><p>Last meal by 8 PM. The 12-hour overnight fast is doing real work.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS TIMELINE -->
+<section id="timeline">
+  <div class="section-head reveal">
+    <div>
+      <div class="eyebrow">Progress timeline</div>
+      <h2>What to expect, when.</h2>
+    </div>
+    <p>Targets are realistic at 80% adherence — not perfection. Goal: 53–55 kg in 4–5 months from a 63 kg start.</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-row reveal">
+      <div class="timeline-dot">1</div>
+      <div class="timeline-card">
+        <div class="timeline-week">Week 1–2</div>
+        <h4>Less bloating, steadier energy</h4>
+        <p>Cravings start fading. Sleep deepens. Scale may not move yet — that's normal.</p>
+      </div>
+    </div>
+    <div class="timeline-row reveal d1">
+      <div class="timeline-dot">2</div>
+      <div class="timeline-card">
+        <div class="timeline-week">Week 3–4</div>
+        <h4>1–2 kg down, digestion smoother</h4>
+        <p>Clothes fitting differently. Workouts feel easier. First real momentum.</p>
+      </div>
+    </div>
+    <div class="timeline-row reveal d2">
+      <div class="timeline-dot">3</div>
+      <div class="timeline-card">
+        <div class="timeline-week">Month 2</div>
+        <h4>3–4 kg down, cycle stirring</h4>
+        <p>Periods may start regulating. Mood and energy more even through the day.</p>
+      </div>
+    </div>
+    <div class="timeline-row reveal">
+      <div class="timeline-dot">4</div>
+      <div class="timeline-card">
+        <div class="timeline-week">Month 3</div>
+        <h4>5–6 kg down, more regular periods</h4>
+        <p>Hormonal pattern stabilizing. Strength training showing in muscle tone.</p>
+      </div>
+    </div>
+    <div class="timeline-row reveal d1">
+      <div class="timeline-dot">5</div>
+      <div class="timeline-card">
+        <div class="timeline-week">Month 4–5</div>
+        <h4>7–10 kg down, hormones balancing</h4>
+        <p>Target weight in reach. Cycle predictable. The plan becomes the default.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -725,7 +875,7 @@
 <!-- DISCLAIMER -->
 <section style="padding-top: 10px;">
   <div class="disclaimer-box reveal">
-    <strong>A note on this plan.</strong> This is a general framework, not medical advice. Please validate with your gynecologist and a registered dietitian — especially for calorie targets, supplements, and any PCOD-specific guidance. Track fasting insulin, HbA1c, TSH, vitamin D, B12, and ferritin before starting.
+    <strong>A note on this plan.</strong> This is a general framework for a 63 kg / 5 ft eggitarian profile with PCOD — not medical advice. Please validate with your gynecologist and a registered dietitian before starting, especially for calorie targets and supplements. Get baseline labs done: <strong>fasting insulin, HOMA-IR, HbA1c, TSH, vitamin D, B12, ferritin, AMH, prolactin.</strong>
   </div>
 </section>
 
@@ -740,23 +890,26 @@
         <h5>The plan</h5>
         <ul>
           <li><a href="#rhythm">Daily rhythm</a></li>
-          <li><a href="#plan">15-day menu</a></li>
+          <li><a href="#plan">14-day menu</a></li>
           <li><a href="#foods">Power foods</a></li>
+          <li><a href="#avoid">Avoid list</a></li>
           <li><a href="#lifestyle">Lifestyle</a></li>
+          <li><a href="#timeline">Timeline</a></li>
         </ul>
       </div>
       <div>
-        <h5>Resources</h5>
+        <h5>When to consult</h5>
         <ul>
-          <li><a href="#">Grocery list</a></li>
-          <li><a href="#">Find a dietitian</a></li>
-          <li><a href="#">FAQ</a></li>
+          <li>Periods irregular &gt; 3 months</li>
+          <li>Weight stuck after 6–8 weeks</li>
+          <li>Severe fatigue or hair loss</li>
+          <li>Mood changes</li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <div>© 2026 Nourish · Tamil kitchen, modern rhythm.</div>
-      <div>Not medical advice. Consult a licensed practitioner.</div>
+      <div>© 2026 Nourish · Tamil kitchen · PCOD-tuned · 14-day cycle.</div>
+      <div>80% consistency beats 100% perfection. Not medical advice.</div>
     </div>
   </div>
 </footer>
@@ -878,145 +1031,151 @@
     return U('1596797038530-2c107229654b');
   }
 
-  // ============ 15-DAY MEAL DATA ============
+  // ============ 14-DAY MEAL DATA ============
   const meals = {
     d1: [
-      { time: "Breakfast", title: "Ragi Dosai + Egg Omelette", desc: "2 ragi dosai + tomato-onion chutney + 2-egg omelette.", img: F('dosa,egg,indian-breakfast'), cal: 450, p: 22, c: 52, f: 16, tags: ["Whole grain", "High protein", "Low GI"], notes: "Ferment batter overnight. Cook on medium heat with gingelly oil." },
-      { time: "Mid-morning", title: "Guava", desc: "1 whole guava with skin — fiber and vitamin C.", img: F('guava,fruit'), cal: 70, p: 2, c: 16, f: 1, tags: ["Fiber", "Vitamin C"], notes: "Eat with skin for maximum fiber." },
-      { time: "Lunch", title: "Millet Rice + Sambar + Spinach", desc: "Millet rice + drumstick sambar + palak poriyal + curd.", img: F('south-indian-meal,thali'), badge: "Largest", cal: 560, p: 22, c: 82, f: 14, tags: ["Plate method", "Folate-rich"], notes: "½ cup millet rice, generous greens, small bowl curd." },
-      { time: "Snack", title: "Roasted Kadalai + Tea", desc: "Fistful of roasted chana with green tea.", img: F('roasted-chickpeas,snack'), cal: 140, p: 7, c: 18, f: 3, tags: ["Plant protein"], notes: "Green tea brewed 2–3 min only." },
-      { time: "Dinner", title: "Chapati + Egg Curry", desc: "2 multigrain chapati + egg curry with onion-tomato gravy.", img: F('chapati,curry,egg'), cal: 480, p: 22, c: 55, f: 16, tags: ["Iron-rich"], notes: "Curry with minimal oil, no cream. Boil eggs first." },
-      { time: "Bedtime", title: "Cinnamon Water", desc: "Warm water with a pinch of Ceylon cinnamon.", img: F('herbal-tea,cinnamon'), cal: 5, p: 0, c: 1, f: 0, tags: ["Blood sugar"], notes: "Ceylon cinnamon, not cassia." }
+      { time: "Early morning", title: "Methi Water", desc: "1 tsp methi seeds soaked overnight, drink water + chew seeds.", img: F('water,fenugreek-seeds'), cal: 5, p: 0, c: 1, f: 0, tags: ["Insulin sensitivity"], notes: "Soak in copper or glass — never plastic. Chew seeds slowly." },
+      { time: "Breakfast", title: "Ragi Dosai + Boiled Egg", desc: "2 ragi dosai + tomato chutney (1 tbsp) + 1 boiled egg.", img: F('dosa,egg,indian-breakfast'), cal: 360, p: 18, c: 48, f: 11, tags: ["Whole grain", "Low GI"], notes: "Gingelly oil only — 1 tsp total. Ferment batter overnight." },
+      { time: "Mid-morning", title: "Guava", desc: "1 whole guava with skin — fiber and vitamin C.", img: F('guava,fruit'), cal: 70, p: 2, c: 16, f: 1, tags: ["Fiber"], notes: "Skin holds the fiber and polyphenols." },
+      { time: "Lunch", title: "Red Rice + Drumstick Sambar", desc: "¾ cup red rice + drumstick sambar + arai keerai poriyal + cucumber salad + 2 tbsp curd.", img: F('south-indian-meal,thali'), badge: "Largest", cal: 470, p: 18, c: 76, f: 10, tags: ["Plate method", "Folate"], notes: "Half plate vegetables + greens, ¼ rice, ¼ sambar/curd." },
+      { time: "Evening snack", title: "Roasted Kadalai + Green Tea", desc: "Fistful of roasted chana with unsweetened green tea.", img: F('roasted-chickpeas,snack'), cal: 140, p: 7, c: 18, f: 3, tags: ["Plant protein"], notes: "Brew tea 2–3 minutes only — avoid bitterness." },
+      { time: "Dinner", title: "Kambu Dosai + Kurma + Egg", desc: "2 pearl millet dosai + light veg kurma (low coconut) + 1 boiled egg.", img: F('dosa,curry,egg'), cal: 360, p: 18, c: 42, f: 13, tags: ["Pearl millet"], notes: "Done eating by 8 PM — kicks in the 12-hour fast." },
+      { time: "Bedtime", title: "Cinnamon Water", desc: "Warm water with ¼ tsp Ceylon cinnamon.", img: F('herbal-tea,cinnamon'), cal: 5, p: 0, c: 1, f: 0, tags: ["Blood sugar"], notes: "Ceylon, not cassia. Cassia is harsh on the liver in daily doses." }
     ],
     d2: [
-      { time: "Breakfast", title: "Thinai Pongal", desc: "Foxtail millet pongal with pepper, jeera + coconut chutney.", img: F('pongal,millet'), cal: 420, p: 14, c: 62, f: 12, tags: ["Foxtail millet"], notes: "Minimal ghee — just for aroma. Add cashew for crunch." },
-      { time: "Mid-morning", title: "Apple", desc: "1 whole apple with skin.", img: F('apple,fruit'), cal: 95, p: 1, c: 25, f: 0, tags: ["Pectin fiber"], notes: "Polyphenols live in the peel." },
-      { time: "Lunch", title: "Red Rice + Rasam + Cabbage", desc: "Red rice + pepper rasam + cabbage poriyal + buttermilk.", img: F('indian-lunch,rasam,rice'), cal: 500, p: 17, c: 78, f: 11, tags: ["Low GI", "Probiotic"], notes: "Pepper rasam aids digestion. Buttermilk with curry leaves." },
-      { time: "Snack", title: "Almonds + Walnuts", desc: "6 almonds + 2 walnuts, soaked overnight.", img: F('almonds,walnuts,nuts'), cal: 120, p: 4, c: 4, f: 11, tags: ["Omega-3"], notes: "Soaking improves absorption." },
-      { time: "Dinner", title: "Paneer + Vegetable Soup", desc: "Clear vegetable soup + paneer tikka (minimal oil).", img: F('paneer,soup,vegetables'), cal: 380, p: 22, c: 18, f: 22, tags: ["High protein", "Low carb"], notes: "Grill paneer on tawa with 1 tsp oil and tandoori masala." },
-      { time: "Bedtime", title: "Turmeric Milk", desc: "½ cup low-fat milk + turmeric + black pepper.", img: F('turmeric-milk,golden-milk'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "Pepper boosts curcumin absorption 20×." }
+      { time: "Early morning", title: "Cinnamon Water", desc: "Warm water + Ceylon cinnamon.", img: F('herbal-tea,cinnamon'), cal: 5, p: 0, c: 1, f: 0, tags: ["Blood sugar"], notes: "Sip slowly on empty stomach." },
+      { time: "Breakfast", title: "Oats Upma + Egg Omelette", desc: "Vegetable oats upma + 2-egg omelette with onion, tomato, pepper.", img: F('upma,oats,omelette'), cal: 380, p: 22, c: 38, f: 14, tags: ["Soluble fiber", "High protein"], notes: "Rolled oats — never instant. Cook omelette in 1 tsp oil." },
+      { time: "Mid-morning", title: "Almonds + Walnuts", desc: "6 almonds + 2 walnuts, soaked overnight.", img: F('almonds,walnuts,nuts'), cal: 110, p: 4, c: 4, f: 10, tags: ["Omega-3"], notes: "Soaking softens phytates and improves absorption." },
+      { time: "Lunch", title: "Phulka + Palak Dal", desc: "2 multigrain phulka + palak dal + carrot-beans poriyal + buttermilk.", img: F('roti,dal,palak'), cal: 460, p: 22, c: 64, f: 11, tags: ["Iron-rich"], notes: "Spinach + toor dal pressure cooked together. No ghee on phulka." },
+      { time: "Evening snack", title: "Kadalai Sundal", desc: "Boiled chana tempered with mustard, curry leaves, 1 tsp coconut.", img: F('sundal,chickpeas'), cal: 150, p: 8, c: 20, f: 3, tags: ["Traditional", "Plant protein"], notes: "Finish with lime — improves iron absorption from greens." },
+      { time: "Dinner", title: "Samai Khichdi + Raita", desc: "Little millet khichdi with mixed veg + cucumber raita.", img: F('khichdi,dal'), cal: 350, p: 14, c: 56, f: 9, tags: ["Little millet", "One pot"], notes: "Moong dal + samai 1:1. Gentle on the gut." },
+      { time: "Bedtime", title: "Turmeric Milk", desc: "½ cup low-fat milk + turmeric + black pepper.", img: F('turmeric-milk,golden-milk'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "Pepper boosts curcumin absorption ~20×." }
     ],
     d3: [
-      { time: "Breakfast", title: "Adai + Avial", desc: "2 mixed-dal adai + avial with minimal coconut.", img: F('adai,avial,south-indian'), badge: "Protein-rich", cal: 460, p: 20, c: 58, f: 16, tags: ["Multiple dals"], notes: "Toor, chana, urad, moong soaked 4 hours." },
-      { time: "Mid-morning", title: "Papaya", desc: "1 cup papaya — digestion and folate.", img: F('papaya,fruit'), cal: 60, p: 1, c: 15, f: 0, tags: ["Folate"], notes: "Ripe papaya only." },
-      { time: "Lunch", title: "Brown Rice + Kootu", desc: "Brown rice + poosanikai kootu + cabbage poriyal + curd.", img: F('vegetable-curry,brown-rice'), cal: 520, p: 18, c: 80, f: 12, tags: ["Fiber-rich"], notes: "Kootu = dal + vegetable. White pumpkin works well." },
-      { time: "Snack", title: "Moong Sprouts Chat", desc: "Sprouts with tomato, onion, lemon, coriander.", img: F('sprouts,salad'), cal: 150, p: 10, c: 20, f: 2, tags: ["Folate"], notes: "Sprout moong 12–18 hours. Eat raw or lightly steamed." },
-      { time: "Dinner", title: "Veggie Omelette", desc: "3-egg veggie omelette with spinach, onion, tomato + 1 toast.", img: F('omelette,vegetables,breakfast'), cal: 420, p: 24, c: 28, f: 22, tags: ["Choline", "High protein"], notes: "Use whole eggs, not whites. Multigrain toast." },
-      { time: "Bedtime", title: "Tulsi Tea", desc: "Tulsi or chamomile tea, unsweetened.", img: F('herbal-tea,tulsi'), cal: 5, p: 0, c: 1, f: 0, tags: ["Adaptogenic"], notes: "Steep 4 minutes." }
+      { time: "Early morning", title: "Methi Water", desc: "Soaked methi water, on empty stomach.", img: F('water,fenugreek-seeds'), cal: 5, p: 0, c: 1, f: 0, tags: ["Insulin sensitivity"], notes: "Chew seeds — that's where the soluble fiber lives." },
+      { time: "Breakfast", title: "Ragi Idli + Sambar", desc: "3 ragi-mixed idli + sambar + 1 tsp coconut-mint chutney.", img: F('idli,sambar'), cal: 350, p: 14, c: 60, f: 6, tags: ["Fermented", "Calcium"], notes: "Mix ragi flour into batter at the last hour of fermentation." },
+      { time: "Mid-morning", title: "Apple", desc: "1 whole apple with skin.", img: F('apple,fruit'), cal: 95, p: 1, c: 25, f: 0, tags: ["Pectin"], notes: "Skin holds the polyphenols. Always whole, never juiced." },
+      { time: "Lunch", title: "Hand-Pounded Rice + Usili", desc: "¾ cup hand-pounded rice + pepper rasam + paruppu usili + keerai masiyal + curd.", img: F('tamil-thali,rice'), badge: "Protein-rich", cal: 470, p: 22, c: 70, f: 11, tags: ["Complete"], notes: "Usili = steamed toor + chana dal crumbled with beans." },
+      { time: "Evening snack", title: "Boiled Egg + Veg Sticks", desc: "1 boiled egg with cucumber and carrot sticks.", img: F('boiled-egg,vegetables'), cal: 110, p: 8, c: 6, f: 6, tags: ["Choline", "High protein"], notes: "Cracked pepper instead of salt." },
+      { time: "Dinner", title: "Thinai Pongal + Gotsu", desc: "Foxtail millet pongal (pepper-jeera) + brinjal gotsu + small salad.", img: F('pongal,millet'), cal: 360, p: 12, c: 56, f: 9, tags: ["Foxtail millet"], notes: "Minimal ghee — just for aroma. Skip the cashews tonight." },
+      { time: "Bedtime", title: "Lemon Water", desc: "Warm water with a squeeze of lemon (no honey).", img: F('lemon-water,glass'), cal: 8, p: 0, c: 2, f: 0, tags: ["Hydrating"], notes: "Honey adds 60+ kcal of refined sugar — skip it at night." }
     ],
     d4: [
-      { time: "Breakfast", title: "Kambu Dosai + Egg", desc: "2 pearl millet dosai + coconut chutney + 1 boiled egg.", img: F('dosa,egg,indian'), cal: 430, p: 19, c: 52, f: 15, tags: ["Pearl millet", "Iron-rich"], notes: "Egg soft-boiled 6 minutes." },
-      { time: "Mid-morning", title: "Orange", desc: "1 whole orange or sweet lime.", img: F('orange,citrus,fruit'), cal: 65, p: 1, c: 16, f: 0, tags: ["Vitamin C"], notes: "Whole fruit, not juice." },
-      { time: "Lunch", title: "Millet Rice + Sambar", desc: "Varagu rice + drumstick sambar + beetroot poriyal + buttermilk.", img: F('sambar,rice,indian-meal'), cal: 540, p: 20, c: 80, f: 14, tags: ["Kodo millet"], notes: "Beetroot for iron and folate." },
-      { time: "Snack", title: "Kadalai Sundal", desc: "Boiled chana tempered with mustard, curry leaves.", img: F('sundal,chickpeas'), cal: 160, p: 9, c: 22, f: 3, tags: ["Traditional"], notes: "1 tsp coconut oil for tempering. Lime at the end." },
-      { time: "Dinner", title: "Chapati + Lauki Sabzi", desc: "2 multigrain chapati + bottle gourd curry + salad.", img: F('chapati,vegetable,roti'), cal: 400, p: 14, c: 62, f: 10, tags: ["Light dinner"], notes: "Lauki (suraikkai) with light tempering. Easy on the gut." },
-      { time: "Bedtime", title: "Lemon Water", desc: "Warm water with a squeeze of lemon.", img: F('lemon-water,glass'), cal: 8, p: 0, c: 2, f: 0, tags: ["Hydrating"], notes: "Fresh lemon only." }
+      { time: "Early morning", title: "Cinnamon Water", desc: "Warm water with Ceylon cinnamon.", img: F('herbal-tea,cinnamon'), cal: 5, p: 0, c: 1, f: 0, tags: ["Blood sugar"], notes: "¼ tsp is enough — daily." },
+      { time: "Breakfast", title: "Adai + Light Avial", desc: "2 mixed-dal adai + avial with minimal coconut.", img: F('adai,avial'), badge: "Protein-rich", cal: 360, p: 16, c: 48, f: 12, tags: ["Multiple dals"], notes: "Toor + chana + urad + moong soaked 4 hours, ground coarse." },
+      { time: "Mid-morning", title: "Papaya Bowl", desc: "1 cup ripe papaya cubes.", img: F('papaya,fruit'), cal: 60, p: 1, c: 15, f: 0, tags: ["Folate", "Digestive"], notes: "Ripe papaya only — green is too starchy." },
+      { time: "Lunch", title: "Varagu Rice + Vatha Kuzhambu", desc: "¾ cup kodo millet rice + vatha kuzhambu + cabbage poriyal + buttermilk.", img: F('sambar,rice,indian-meal'), cal: 460, p: 16, c: 76, f: 11, tags: ["Kodo millet"], notes: "Sundakkai and manathakkali in the kuzhambu — traditional digestive." },
+      { time: "Evening snack", title: "Moong Sprouts Chaat", desc: "Sprouts with tomato, onion, lemon, coriander.", img: F('sprouts,salad'), cal: 150, p: 10, c: 20, f: 2, tags: ["Folate", "Plant protein"], notes: "Sprout 12–18 hrs. Eat raw or steam 2 min only." },
+      { time: "Dinner", title: "Wheat Dosai + Egg Bhurji", desc: "2 wheat dosai + light veg kurma + egg bhurji (2 eggs).", img: F('dosa,curry,bhurji'), cal: 380, p: 20, c: 42, f: 14, tags: ["Whole wheat", "High protein"], notes: "Bhurji with onion, tomato, green chilli — minimal oil." },
+      { time: "Bedtime", title: "Tulsi Tea", desc: "Fresh tulsi leaf tea, unsweetened.", img: F('herbal-tea,tulsi'), cal: 5, p: 0, c: 1, f: 0, tags: ["Adaptogenic"], notes: "Steep 4 min. Helps cortisol — important for PCOD." }
     ],
     d5: [
-      { time: "Breakfast", title: "Uthappam + Egg", desc: "Multigrain uthappam loaded with veggies + 1 boiled egg.", img: F('uthappam,dosa'), cal: 440, p: 20, c: 58, f: 14, tags: ["Fermented"], notes: "Top batter with onion, tomato, capsicum before cooking." },
-      { time: "Mid-morning", title: "Pear", desc: "1 pear — soluble fiber.", img: F('pear,fruit'), cal: 100, p: 1, c: 27, f: 0, tags: ["Soluble fiber"], notes: "Eat with skin." },
-      { time: "Lunch", title: "Red Rice + Greens", desc: "Red rice + keerai masiyal + pepper rasam + curd.", img: F('healthy-indian-food,greens'), cal: 510, p: 20, c: 78, f: 12, tags: ["Iron-rich"], notes: "Keerai = sautéed mashed greens. Murungai or arai keerai." },
-      { time: "Snack", title: "Makhana + Green Tea", desc: "1 cup roasted makhana with green tea.", img: F('makhana,foxnuts,snack'), cal: 110, p: 4, c: 22, f: 1, tags: ["Low calorie"], notes: "Dry roast with pink salt and pepper." },
-      { time: "Dinner", title: "Egg Salad + Sprouts", desc: "Boiled egg salad with sprouts, cucumber, olive oil, lemon.", img: F('egg-salad,sprouts,healthy'), cal: 380, p: 22, c: 22, f: 20, tags: ["High protein", "Low carb"], notes: "2 boiled eggs quartered, tossed with sprouts and vegetables." },
-      { time: "Bedtime", title: "Turmeric Milk", desc: "Anti-inflammatory nightcap.", img: F('turmeric-milk'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "Pinch of nutmeg helps sleep." }
+      { time: "Early morning", title: "Methi Water", desc: "Soaked methi water on empty stomach.", img: F('water,fenugreek-seeds'), cal: 5, p: 0, c: 1, f: 0, tags: ["Insulin sensitivity"], notes: "Daily habit — non-negotiable for PCOD." },
+      { time: "Breakfast", title: "Scrambled Eggs + Toast", desc: "2 eggs scrambled with spinach + 1 multigrain toast.", img: F('scrambled-eggs,toast'), badge: "High protein", cal: 350, p: 22, c: 26, f: 18, tags: ["Choline"], notes: "Low heat, 1 tsp olive oil, fold spinach in last." },
+      { time: "Mid-morning", title: "Orange or Mosambi", desc: "1 whole citrus fruit.", img: F('orange,citrus,fruit'), cal: 65, p: 1, c: 16, f: 0, tags: ["Vitamin C"], notes: "Whole fruit — never juiced. Pith holds the bioflavonoids." },
+      { time: "Lunch", title: "Brown Rice + Mor Kuzhambu", desc: "¾ cup brown rice + mor kuzhambu + beetroot poriyal + murungai keerai poriyal.", img: F('indian-meal,curry'), cal: 470, p: 18, c: 76, f: 11, tags: ["Probiotic", "Iron"], notes: "Mor kuzhambu = buttermilk gravy. Drumstick leaves twice this week." },
+      { time: "Evening snack", title: "Roasted Makhana + Tea", desc: "1 cup roasted makhana + green tea.", img: F('makhana,foxnuts,snack'), cal: 110, p: 4, c: 22, f: 1, tags: ["Magnesium"], notes: "Dry roast with pink salt and pepper — no oil needed." },
+      { time: "Dinner", title: "Ragi Semiya Upma + Egg", desc: "Ragi vermicelli upma with vegetables + 1 boiled egg.", img: F('vermicelli,upma'), cal: 380, p: 18, c: 50, f: 11, tags: ["Finger millet"], notes: "Dry roast vermicelli first to keep it from clumping." },
+      { time: "Bedtime", title: "Turmeric Milk", desc: "Golden milk with black pepper.", img: F('turmeric-milk,golden-milk'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "Pinch of nutmeg helps sleep. Use low-fat milk." }
     ],
     d6: [
-      { time: "Breakfast", title: "Ragi Porridge + Egg", desc: "Ragi porridge (sweet or savory) + 1 boiled egg.", img: F('porridge,ragi,breakfast'), cal: 400, p: 18, c: 58, f: 11, tags: ["Calcium-rich"], notes: "Savory version with buttermilk, small onion, chilli." },
-      { time: "Mid-morning", title: "Pomegranate", desc: "½ cup pomegranate — iron and antioxidants.", img: F('pomegranate,fruit'), cal: 75, p: 1, c: 18, f: 1, tags: ["Iron"], notes: "De-seed in a bowl of water." },
-      { time: "Lunch", title: "Brown Rice + Kulambu", desc: "Brown rice + vatha kuzhambu + cabbage poriyal + buttermilk.", img: F('indian-curry,brown-rice'), cal: 530, p: 18, c: 82, f: 12, tags: ["Sundried veg"], notes: "Kuzhambu with sundakkai and manathakkali." },
-      { time: "Snack", title: "Boiled Egg + Sticks", desc: "1 boiled egg with cucumber and carrot.", img: F('boiled-egg,vegetables'), cal: 110, p: 8, c: 6, f: 6, tags: ["Choline"], notes: "Season with cracked pepper." },
-      { time: "Dinner", title: "Paneer + Veggies", desc: "Grilled paneer + stir-fried vegetables + salad.", img: F('paneer,grilled-vegetables'), cal: 420, p: 26, c: 20, f: 26, tags: ["High protein"], notes: "100g paneer, mixed vegetables on tawa." },
+      { time: "Early morning", title: "Jeera Water", desc: "Cumin seeds boiled in water, strained.", img: F('water,spice'), cal: 5, p: 0, c: 1, f: 0, tags: ["Digestive"], notes: "Boil 1 tsp jeera in 2 cups water, drink warm." },
+      { time: "Breakfast", title: "Kambu Koozh + Egg", desc: "Pearl millet porridge + buttermilk + onion + 1 boiled egg.", img: F('porridge,millet'), cal: 380, p: 18, c: 50, f: 12, tags: ["Cooling", "Iron-rich"], notes: "Traditional Tamil breakfast — let porridge cool before adding buttermilk." },
+      { time: "Mid-morning", title: "Pear or Guava", desc: "1 ripe pear (with skin) or 1 guava.", img: F('pear,fruit'), cal: 100, p: 1, c: 27, f: 0, tags: ["Soluble fiber"], notes: "Eat with skin — that's the fiber." },
+      { time: "Lunch", title: "Phulka + Rajma Masala", desc: "2 phulka + rajma masala (low oil) + cucumber-onion raita + salad.", img: F('roti,curry,indian'), cal: 470, p: 22, c: 66, f: 12, tags: ["Plant protein", "Iron"], notes: "Soak rajma 8+ hours. No cream, minimal oil in masala." },
+      { time: "Evening snack", title: "Steamed Sprouts + Lemon", desc: "Steamed moong sprouts dressed with lemon.", img: F('sprouts,healthy'), cal: 140, p: 10, c: 18, f: 2, tags: ["Folate"], notes: "Steam 3 min — keep crunch. Lemon at the end." },
+      { time: "Dinner", title: "Samai Pongal + Egg Poriyal", desc: "Samai vegetable pongal + sambar + small egg poriyal (1 egg).", img: F('pongal,millet'), cal: 360, p: 16, c: 50, f: 10, tags: ["Little millet"], notes: "Egg poriyal = scrambled in tempering with onion-curry leaf." },
       { time: "Bedtime", title: "Warm Water", desc: "Plain warm water — gentle close.", img: F('water,glass'), cal: 0, p: 0, c: 0, f: 0, tags: ["Hydration"], notes: "Body temperature, sip slowly." }
     ],
     d7: [
-      { time: "Breakfast", title: "Idli + Sambar + Egg", desc: "3 idli with ragi-mixed batter + sambar + 1 boiled egg.", img: F('idli,sambar'), cal: 430, p: 18, c: 62, f: 10, tags: ["Fermented"], notes: "Mix ragi into last hour of fermentation." },
-      { time: "Mid-morning", title: "Banana", desc: "1 small banana — potassium and quick energy.", img: F('banana,fruit'), cal: 90, p: 1, c: 23, f: 0, tags: ["Potassium"], notes: "Small banana, not ripe-yellow. Slightly green better." },
-      { time: "Lunch", title: "Millet Rice + Rasam", desc: "Thinai rice + paruppu rasam + keerai kootu + curd.", img: F('rasam,rice,tamil-food'), cal: 520, p: 22, c: 78, f: 12, tags: ["Foxtail millet"], notes: "Paruppu rasam with toor dal base." },
-      { time: "Snack", title: "Steamed Sprouts", desc: "Steamed moong sprouts with lemon and pepper.", img: F('sprouts,healthy'), cal: 140, p: 10, c: 18, f: 2, tags: ["Folate"], notes: "Steam 3 minutes — still crunchy." },
-      { time: "Dinner", title: "Mixed Soup + Omelette", desc: "Mixed vegetable soup + 2-egg veggie omelette.", img: F('soup,omelette,healthy'), cal: 400, p: 22, c: 28, f: 20, tags: ["Light, warm"], notes: "Clear broth — no cream or cornstarch." },
-      { time: "Bedtime", title: "Herbal Tea", desc: "Tulsi or chamomile, unsweetened.", img: F('herbal-tea'), cal: 5, p: 0, c: 1, f: 0, tags: ["Calming"], notes: "Skip honey close to bed." }
+      { time: "Early morning", title: "Methi Water", desc: "Soaked methi water.", img: F('water,fenugreek-seeds'), cal: 5, p: 0, c: 1, f: 0, tags: ["Insulin sensitivity"], notes: "Day 7 — one week in. Stay consistent." },
+      { time: "Breakfast", title: "Veg Uttapam + Omelette", desc: "Ragi/multigrain uttapam loaded with veg + omelette (1 whole + 2 whites).", img: F('uttapam,egg'), cal: 380, p: 22, c: 44, f: 12, tags: ["Fermented", "High protein"], notes: "Top batter with onion, tomato, capsicum before flipping." },
+      { time: "Mid-morning", title: "Pomegranate", desc: "½ cup pomegranate seeds.", img: F('pomegranate,fruit'), cal: 75, p: 1, c: 18, f: 1, tags: ["Iron", "Antioxidants"], notes: "De-seed in a bowl of water — cleanest method." },
+      { time: "Lunch", title: "Varagu Lemon Rice", desc: "Kodo millet lemon rice + paruppu rasam + pavakkai poriyal + curd.", img: F('lemon-rice,tamil-food'), cal: 470, p: 17, c: 74, f: 13, tags: ["Kodo millet"], notes: "Bitter gourd is a PCOD power-veg — improves insulin response." },
+      { time: "Evening snack", title: "Almond Milk + Almonds", desc: "1 cup unsweetened almond milk + 5 soaked almonds.", img: F('almond-milk,almonds'), cal: 130, p: 5, c: 8, f: 10, tags: ["Vitamin E"], notes: "Homemade ideal — store-bought often has gums and sugar." },
+      { time: "Dinner", title: "Keerai Kootu + Phulka", desc: "Keerai kootu + 2 phulka + onion-tomato salad.", img: F('spinach,curry,roti'), cal: 380, p: 16, c: 54, f: 9, tags: ["Iron", "Folate"], notes: "Kootu = dal + greens — protein and iron in one bowl." },
+      { time: "Bedtime", title: "Chamomile Tea", desc: "Unsweetened chamomile.", img: F('chamomile,herbal'), cal: 5, p: 0, c: 1, f: 0, tags: ["Calming"], notes: "Steep 4 min. Helps sleep depth — critical for PCOD." }
     ],
     d8: [
-      { time: "Breakfast", title: "Oats Upma + Omelette", desc: "Vegetable oats upma + 2-egg omelette.", img: F('upma,oats,breakfast'), cal: 440, p: 22, c: 48, f: 16, tags: ["Soluble fiber"], notes: "Rolled oats, not instant." },
-      { time: "Mid-morning", title: "Mosambi", desc: "1 sweet lime.", img: F('mosambi,citrus'), cal: 65, p: 1, c: 16, f: 0, tags: ["Vitamin C"], notes: "Whole fruit, seeds discarded." },
-      { time: "Lunch", title: "Red Rice + Palak Dal", desc: "Red rice + palak dal + beans poriyal + buttermilk.", img: F('dal,rice,palak'), cal: 530, p: 22, c: 78, f: 13, tags: ["Iron-rich"], notes: "Spinach + toor dal pressure cooked together." },
-      { time: "Snack", title: "Roasted Kadalai", desc: "A fistful of roasted chana.", img: F('roasted-chickpeas'), cal: 130, p: 7, c: 18, f: 2, tags: ["Plant protein"], notes: "Dry roast until crisp." },
-      { time: "Dinner", title: "Kambu Dosai + Kurma", desc: "2 pearl millet dosai + low-oil veg kurma.", img: F('dosa,curry'), cal: 420, p: 15, c: 58, f: 12, tags: ["Pearl millet"], notes: "Kurma with minimal coconut." },
-      { time: "Bedtime", title: "Turmeric Milk", desc: "Golden milk with black pepper.", img: F('golden-milk,turmeric'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "Low-fat milk." }
+      { time: "Early morning", title: "Methi Water", desc: "Soaked methi water.", img: F('water,fenugreek-seeds'), cal: 5, p: 0, c: 1, f: 0, tags: ["Insulin sensitivity"], notes: "Week 2 begins — keep going." },
+      { time: "Breakfast", title: "Pesarattu + Egg", desc: "2 pesarattu (whole moong dosai) + ginger chutney + 1 boiled egg.", img: F('cheela,pancake,indian'), badge: "Protein-rich", cal: 380, p: 22, c: 42, f: 12, tags: ["Plant protein", "Folate"], notes: "Soak whole green moong overnight, blend with ginger and green chilli." },
+      { time: "Mid-morning", title: "Banana + Walnuts", desc: "1 small banana + 4 walnut halves.", img: F('banana,walnuts,nuts'), cal: 130, p: 3, c: 22, f: 5, tags: ["Potassium", "Omega-3"], notes: "Slightly green banana — lower glycemic load." },
+      { time: "Lunch", title: "Red Rice + Tomato Rasam", desc: "¾ cup red rice + tomato rasam + avarakkai poriyal + keerai sambar + curd.", img: F('rasam,rice,tamil-food'), cal: 470, p: 18, c: 76, f: 10, tags: ["Iron", "Folate"], notes: "Broad beans (avarakkai) — high in folate and fiber." },
+      { time: "Evening snack", title: "Chickpea Sundal + Tea", desc: "Boiled chickpea sundal + green tea.", img: F('sundal,chickpeas'), cal: 150, p: 8, c: 20, f: 3, tags: ["Plant protein"], notes: "1 tsp coconut oil tempering, mustard, curry leaf, lime." },
+      { time: "Dinner", title: "Ragi Roti + Egg Curry", desc: "2 ragi roti + brinjal masala + 1 egg curry (low oil).", img: F('roti,curry,egg'), cal: 380, p: 18, c: 50, f: 12, tags: ["Finger millet"], notes: "Tomato-onion gravy, no cream. Boil eggs first then add to curry." },
+      { time: "Bedtime", title: "Cinnamon Water", desc: "Warm Ceylon cinnamon water.", img: F('cinnamon,tea'), cal: 5, p: 0, c: 1, f: 0, tags: ["Blood sugar"], notes: "¼ tsp in 1 cup warm water." }
     ],
     d9: [
-      { time: "Breakfast", title: "Wheat Dosai + Chutney", desc: "2 wheat dosai + mint chutney + 1 boiled egg.", img: F('dosa,chutney,tamil'), cal: 420, p: 18, c: 56, f: 12, tags: ["Whole wheat"], notes: "Chutney with mint, coriander, coconut, green chilli." },
-      { time: "Mid-morning", title: "Guava", desc: "1 whole guava with skin.", img: F('guava'), cal: 70, p: 2, c: 16, f: 1, tags: ["Fiber"], notes: "Firm green-pink variety." },
-      { time: "Lunch", title: "Samai Rice + Pumpkin Kootu", desc: "Samai + parangikkai kootu + carrot poriyal + curd.", img: F('tamil-meal,curry'), cal: 510, p: 18, c: 80, f: 11, tags: ["Little millet"], notes: "Yellow pumpkin + toor dal kootu." },
-      { time: "Snack", title: "Almonds + Green Tea", desc: "10 almonds with green tea.", img: F('almonds,tea'), cal: 120, p: 4, c: 4, f: 11, tags: ["Vitamin E"], notes: "Soaked almonds for better absorption." },
-      { time: "Dinner", title: "Ragi Roti + Dal", desc: "2 ragi roti + moong dal + cucumber raita.", img: F('roti,dal,indian'), cal: 430, p: 18, c: 62, f: 10, tags: ["Finger millet"], notes: "Ragi roti rolled thin, tawa cooked." },
-      { time: "Bedtime", title: "Cinnamon Water", desc: "Warm water with Ceylon cinnamon.", img: F('cinnamon,tea'), cal: 5, p: 0, c: 1, f: 0, tags: ["Blood sugar"], notes: "¼ tsp in warm water." }
+      { time: "Early morning", title: "Cinnamon Water", desc: "Warm water + Ceylon cinnamon.", img: F('cinnamon,tea'), cal: 5, p: 0, c: 1, f: 0, tags: ["Blood sugar"], notes: "Empty stomach, before everything else." },
+      { time: "Breakfast", title: "Millet Poha + Egg", desc: "Millet poha (peas, carrot, peanuts) + 2-egg-white omelette + 1 whole egg.", img: F('poha,upma,egg'), cal: 390, p: 22, c: 44, f: 13, tags: ["High protein"], notes: "Use millet flakes or thick poha — soak briefly, never mushy." },
+      { time: "Mid-morning", title: "Apple + Peanut Butter", desc: "Apple slices + 1 tsp peanut butter + cucumber.", img: F('apple,fruit'), cal: 110, p: 3, c: 20, f: 4, tags: ["Soluble fiber"], notes: "Unsweetened peanut butter only — read the label." },
+      { time: "Lunch", title: "Phulka + Chana Masala", desc: "2 multigrain phulka + chana masala + cabbage-carrot poriyal + buttermilk.", img: F('roti,curry,chickpeas'), cal: 470, p: 22, c: 66, f: 11, tags: ["Plant protein"], notes: "Soak chana 8+ hrs. Tomato-onion base, minimal oil." },
+      { time: "Evening snack", title: "Boiled Egg + Fruit", desc: "1 boiled egg + 1 small kiwi or guava.", img: F('boiled-egg,fruit'), cal: 130, p: 8, c: 14, f: 6, tags: ["High protein"], notes: "Egg + vit-C fruit pairs well — iron absorption." },
+      { time: "Dinner", title: "Veg Soup + Wheat Dosai", desc: "Clear vegetable soup + 2 wheat dosai + tomato chutney.", img: F('soup,dosa'), cal: 360, p: 14, c: 52, f: 10, tags: ["Light"], notes: "Clear broth — no cream, no cornstarch. Lots of pepper." },
+      { time: "Bedtime", title: "Turmeric Milk", desc: "Golden milk with black pepper.", img: F('turmeric-milk'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "Low-fat milk + ¼ tsp turmeric + pepper." }
     ],
     d10: [
-      { time: "Breakfast", title: "Moong Dal Cheela + Curd", desc: "2 moong dal cheela with onion, coriander + small bowl curd.", img: F('cheela,pancake,indian'), cal: 420, p: 22, c: 48, f: 14, tags: ["Plant protein"], notes: "Soaked moong dal blended to batter. Thin pancakes." },
-      { time: "Mid-morning", title: "Apple", desc: "1 whole apple with skin.", img: F('apple'), cal: 95, p: 1, c: 25, f: 0, tags: ["Pectin"], notes: "Eat with skin." },
-      { time: "Lunch", title: "Red Rice + Keerai Masiyal", desc: "Red rice + arai keerai masiyal + rasam + curd.", img: F('spinach,rice,tamil'), cal: 500, p: 18, c: 80, f: 10, tags: ["Iron", "Folate"], notes: "Keerai lightly mashed with tempering." },
-      { time: "Snack", title: "Boiled Egg + Cucumber", desc: "1 boiled egg with cucumber sticks.", img: F('boiled-egg,cucumber'), cal: 110, p: 8, c: 6, f: 6, tags: ["High protein"], notes: "Season with cracked pepper." },
-      { time: "Dinner", title: "Palak Paneer + Phulka", desc: "Palak paneer (low cream) + 2 multigrain phulka.", img: F('palak-paneer,phulka'), cal: 460, p: 24, c: 44, f: 20, tags: ["High protein"], notes: "Blanch spinach, minimal cream, 80g paneer." },
-      { time: "Bedtime", title: "Tulsi Tea", desc: "Fresh tulsi leaf tea.", img: F('tulsi,tea'), cal: 5, p: 0, c: 1, f: 0, tags: ["Adaptogenic"], notes: "Fresh leaves, steep 4 min." }
+      { time: "Early morning", title: "Methi Water", desc: "Soaked methi water.", img: F('water,fenugreek-seeds'), cal: 5, p: 0, c: 1, f: 0, tags: ["Insulin sensitivity"], notes: "10 days in — habits forming." },
+      { time: "Breakfast", title: "Wheat Dosai + Egg Masala", desc: "2 wheat dosai (gingelly oil) + mushroom-egg masala (2 eggs).", img: F('dosa,egg,curry'), cal: 380, p: 22, c: 42, f: 14, tags: ["High protein"], notes: "Skip mushroom if not available — substitute spinach or capsicum." },
+      { time: "Mid-morning", title: "Pear", desc: "1 ripe pear with skin.", img: F('pear,fruit'), cal: 100, p: 1, c: 27, f: 0, tags: ["Soluble fiber"], notes: "Skin holds the fiber." },
+      { time: "Lunch", title: "Samai Rice + Drumstick Sambar", desc: "¾ cup samai rice + drumstick sambar + vendakkai (okra) poriyal + curd.", img: F('sambar,rice,vegetables'), cal: 460, p: 18, c: 76, f: 10, tags: ["Little millet"], notes: "Drumstick + samai — Tamil PCOD power combo." },
+      { time: "Evening snack", title: "Roasted Peanuts + Tea", desc: "Small fistful (~15) roasted peanuts + green tea.", img: F('nuts,tea'), cal: 150, p: 7, c: 6, f: 12, tags: ["Niacin", "Magnesium"], notes: "Dry roast at home — no salt added, no oil." },
+      { time: "Dinner", title: "Ragi Adai + Avial", desc: "Ragi adai + light avial + small salad.", img: F('adai,avial'), cal: 360, p: 16, c: 50, f: 11, tags: ["Finger millet", "Multiple dals"], notes: "Avial with minimal coconut — just enough to bind." },
+      { time: "Bedtime", title: "Warm Water", desc: "Plain warm water.", img: F('water,glass'), cal: 0, p: 0, c: 0, f: 0, tags: ["Hydration"], notes: "Body temperature." }
     ],
     d11: [
-      { time: "Breakfast", title: "Vegetable Upma + Egg", desc: "Samai rava upma with vegetables + 1 boiled egg.", img: F('upma,vegetables,breakfast'), cal: 430, p: 18, c: 58, f: 13, tags: ["Millet rava"], notes: "Carrot, beans, peas in upma." },
-      { time: "Mid-morning", title: "Pear", desc: "1 ripe pear.", img: F('pear,fruit'), cal: 100, p: 1, c: 27, f: 0, tags: ["Soluble fiber"], notes: "With skin." },
-      { time: "Lunch", title: "Quinoa Vegetable Biryani", desc: "Quinoa biryani with mixed vegetables + cucumber raita.", img: F('biryani,quinoa,rice'), cal: 540, p: 20, c: 80, f: 14, tags: ["Complete protein"], notes: "Quinoa cooked 1:2 with water, mild spices." },
-      { time: "Snack", title: "Kadalai Sundal", desc: "Boiled chana tempered.", img: F('sundal'), cal: 160, p: 9, c: 22, f: 3, tags: ["Traditional"], notes: "Mustard, curry leaf, lime." },
-      { time: "Dinner", title: "Dal Khichdi + Raita", desc: "Moong dal khichdi with vegetables + cucumber raita.", img: F('khichdi,dal'), cal: 420, p: 18, c: 62, f: 10, tags: ["One pot"], notes: "Moong dal + rice 1:1. Gentle on gut." },
-      { time: "Bedtime", title: "Turmeric Milk", desc: "Golden milk with black pepper.", img: F('turmeric-milk'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "A pinch of nutmeg." }
+      { time: "Early morning", title: "Cinnamon Water", desc: "Warm Ceylon cinnamon water.", img: F('cinnamon,tea'), cal: 5, p: 0, c: 1, f: 0, tags: ["Blood sugar"], notes: "Daily anchor." },
+      { time: "Breakfast", title: "Sprouted Moong Dosai + Egg", desc: "2 sprouted moong dosai + tomato chutney + 1 boiled egg.", img: F('dosa,sprouts,egg'), badge: "Protein-rich", cal: 380, p: 22, c: 42, f: 12, tags: ["Plant + animal protein"], notes: "Sprouted moong blends thinner than dry — adjust water." },
+      { time: "Mid-morning", title: "Mixed Berries / Papaya", desc: "1 cup mixed berries OR papaya cubes.", img: F('papaya,fruit'), cal: 70, p: 1, c: 17, f: 0, tags: ["Antioxidants"], notes: "Frozen berries fine — no added sugar varieties." },
+      { time: "Lunch", title: "Brown Rice + Kara Kuzhambu", desc: "¾ cup brown rice + kara kuzhambu + peerkangai (ridge gourd) kootu + curd.", img: F('indian-curry,brown-rice'), cal: 460, p: 18, c: 74, f: 11, tags: ["Fiber-rich"], notes: "Ridge gourd — high water, low cal, gentle on gut." },
+      { time: "Evening snack", title: "Veg Sticks + Hummus", desc: "Carrot-cucumber sticks + 2 tbsp hummus.", img: F('vegetables,sprouts'), cal: 140, p: 5, c: 16, f: 7, tags: ["Plant protein"], notes: "Homemade hummus — chickpea, tahini, lemon, garlic, no excess oil." },
+      { time: "Dinner", title: "Thinai Khichdi + Raita", desc: "Foxtail millet khichdi + cucumber raita.", img: F('khichdi,millet'), cal: 350, p: 14, c: 56, f: 9, tags: ["Foxtail millet"], notes: "Moong dal + thinai 1:1, lots of vegetables." },
+      { time: "Bedtime", title: "Tulsi Tea", desc: "Fresh tulsi leaf tea.", img: F('herbal-tea,tulsi'), cal: 5, p: 0, c: 1, f: 0, tags: ["Adaptogenic"], notes: "Steep 4 min." }
     ],
     d12: [
-      { time: "Breakfast", title: "Scrambled Eggs + Toast", desc: "2 eggs scrambled with spinach + 1 multigrain toast.", img: F('scrambled-eggs,toast'), badge: "High protein", cal: 380, p: 22, c: 28, f: 20, tags: ["Choline"], notes: "Low heat, 1 tsp olive oil, spinach at end." },
-      { time: "Mid-morning", title: "Orange", desc: "1 whole orange.", img: F('orange,fruit'), cal: 65, p: 1, c: 16, f: 0, tags: ["Vitamin C"], notes: "Whole fruit." },
-      { time: "Lunch", title: "Varagu Lemon Rice", desc: "Millet lemon rice + rasam + pavakkai poriyal + curd.", img: F('lemon-rice,tamil-food'), cal: 520, p: 17, c: 78, f: 15, tags: ["Kodo millet"], notes: "Tempered with peanuts, chana dal, curry leaves." },
-      { time: "Snack", title: "Makhana + Tea", desc: "Roasted makhana with green tea.", img: F('makhana'), cal: 110, p: 4, c: 22, f: 1, tags: ["Magnesium"], notes: "Dry roast with salt and pepper." },
-      { time: "Dinner", title: "Ragi Semiya Upma", desc: "Ragi vermicelli upma + vegetables + 1 egg.", img: F('vermicelli,upma'), cal: 420, p: 18, c: 58, f: 12, tags: ["Finger millet"], notes: "Dry roast vermicelli first." },
-      { time: "Bedtime", title: "Lemon Water", desc: "Warm water with lemon.", img: F('lemon-water'), cal: 8, p: 0, c: 2, f: 0, tags: ["Hydrating"], notes: "Fresh lemon." }
+      { time: "Early morning", title: "Methi Water", desc: "Soaked methi water.", img: F('water,fenugreek-seeds'), cal: 5, p: 0, c: 1, f: 0, tags: ["Insulin sensitivity"], notes: "On empty stomach." },
+      { time: "Breakfast", title: "Mini Idli + Egg Poriyal", desc: "3 mini idli (ragi-mixed) + sambar + 1 egg poriyal.", img: F('idli,sambar,egg'), cal: 360, p: 18, c: 52, f: 8, tags: ["Fermented", "High protein"], notes: "Egg poriyal = scrambled with onion, green chilli, curry leaves." },
+      { time: "Mid-morning", title: "Mosambi", desc: "1 sweet lime, whole.", img: F('mosambi,citrus'), cal: 65, p: 1, c: 16, f: 0, tags: ["Vitamin C"], notes: "Whole fruit, seeds out. Never juiced." },
+      { time: "Lunch", title: "Phulka + Paneer Bhurji", desc: "2 phulka + paneer bhurji (50g paneer, low oil) + beans poriyal + buttermilk.", img: F('paneer,roti'), badge: "High protein", cal: 480, p: 24, c: 50, f: 16, tags: ["High protein"], notes: "Crumble paneer, sauté with onion-tomato-green chilli — 1 tsp oil." },
+      { time: "Evening snack", title: "Roasted Makhana + Tea", desc: "Roasted makhana with green tea.", img: F('makhana,tea'), cal: 110, p: 4, c: 22, f: 1, tags: ["Magnesium", "Low calorie"], notes: "Salt + pepper only. No ghee — defeats the purpose." },
+      { time: "Dinner", title: "Kambu Dosai + Gotsu + Egg", desc: "2 pearl millet dosai + tomato-onion gotsu + 1 boiled egg.", img: F('dosa,egg'), cal: 360, p: 18, c: 42, f: 12, tags: ["Pearl millet"], notes: "Gotsu = chunky onion-tomato gravy with tamarind." },
+      { time: "Bedtime", title: "Turmeric Milk", desc: "Golden milk with black pepper.", img: F('golden-milk,turmeric'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "Low-fat milk, pinch of nutmeg." }
     ],
     d13: [
-      { time: "Breakfast", title: "Ragi Idli + Chutney", desc: "3 ragi-mixed idli + coconut-mint chutney + sambar.", img: F('idli,chutney'), cal: 400, p: 14, c: 62, f: 8, tags: ["Fermented", "Calcium"], notes: "Ragi in last hour of fermentation." },
-      { time: "Mid-morning", title: "Papaya", desc: "1 cup papaya.", img: F('papaya'), cal: 60, p: 1, c: 15, f: 0, tags: ["Folate"], notes: "Ripe only." },
-      { time: "Lunch", title: "Hand-Pounded Rice + Usili", desc: "Hand-pounded rice + paruppu usili + pepper rasam + curd.", img: F('tamil-thali,rice'), badge: "Protein-rich", cal: 570, p: 26, c: 78, f: 15, tags: ["Complete"], notes: "Usili = steamed toor dal + beans crumbled." },
-      { time: "Snack", title: "Moong Sprouts", desc: "Steamed sprouts with lemon.", img: F('moong-sprouts'), cal: 140, p: 10, c: 18, f: 2, tags: ["Folate"], notes: "Light steam, finish with lemon." },
-      { time: "Dinner", title: "Kambu Koozh + Egg", desc: "Pearl millet porridge with buttermilk + 1 egg.", img: F('porridge,millet'), cal: 400, p: 18, c: 56, f: 12, tags: ["Cooling"], notes: "Serve cool, traditional Tamil staple." },
-      { time: "Bedtime", title: "Herbal Tea", desc: "Chamomile or tulsi.", img: F('chamomile,herbal'), cal: 5, p: 0, c: 1, f: 0, tags: ["Calming"], notes: "Steep 4 min." }
+      { time: "Early morning", title: "Jeera Water", desc: "Cumin water, warm.", img: F('water,spice'), cal: 5, p: 0, c: 1, f: 0, tags: ["Digestive"], notes: "Boil 1 tsp jeera in water 5 min." },
+      { time: "Breakfast", title: "Veg Rava Idli + Egg", desc: "3 small vegetable rava idli + coconut-mint chutney + 1 boiled egg.", img: F('idli,vegetables,egg'), cal: 360, p: 16, c: 50, f: 10, tags: ["Quick fermentation"], notes: "Carrot, peas, capsicum in batter. Steam 12 min." },
+      { time: "Mid-morning", title: "Apple", desc: "1 whole apple with skin.", img: F('apple,fruit'), cal: 95, p: 1, c: 25, f: 0, tags: ["Pectin"], notes: "Skin always." },
+      { time: "Lunch", title: "Hand-Pounded Rice + Drumstick", desc: "¾ cup hand-pounded rice + paruppu rasam + murungaikai sambar + cabbage poriyal + curd.", img: F('tamil-thali,rice'), cal: 470, p: 18, c: 76, f: 10, tags: ["Drumstick power"], notes: "Drumstick — anti-inflammatory PCOD favorite." },
+      { time: "Evening snack", title: "Sprouts Salad", desc: "Moong sprouts with lemon and pepper.", img: F('moong-sprouts,sprouts'), cal: 140, p: 10, c: 18, f: 2, tags: ["Folate"], notes: "Raw or steamed 2 min — keep crunch." },
+      { time: "Dinner", title: "Ragi Roti + Palak Paneer", desc: "2 ragi roti + palak paneer (low oil, 30g paneer) + onion salad.", img: F('palak-paneer,phulka'), cal: 410, p: 20, c: 48, f: 16, tags: ["Iron", "Calcium"], notes: "Blanch spinach, blend, minimal cream." },
+      { time: "Bedtime", title: "Warm Water", desc: "Plain warm water.", img: F('water,glass'), cal: 0, p: 0, c: 0, f: 0, tags: ["Hydration"], notes: "Sip slowly." }
     ],
     d14: [
-      { time: "Breakfast", title: "Veg Uttapam + Omelette", desc: "Multigrain uttapam with veggies + egg-white omelette.", img: F('uttapam,egg'), cal: 440, p: 24, c: 52, f: 14, tags: ["Fermented"], notes: "Top batter before cooking." },
-      { time: "Mid-morning", title: "Pomegranate", desc: "½ cup pomegranate.", img: F('pomegranate'), cal: 75, p: 1, c: 18, f: 1, tags: ["Iron"], notes: "De-seed in water." },
-      { time: "Lunch", title: "Brown Rice + Mor Kuzhambu", desc: "Brown rice + mor kuzhambu + beetroot poriyal + keerai.", img: F('indian-meal,curry'), cal: 530, p: 18, c: 82, f: 12, tags: ["Probiotic"], notes: "Mor kuzhambu = buttermilk gravy." },
-      { time: "Snack", title: "Almond Milk + Nuts", desc: "Unsweetened almond milk + 5 almonds.", img: F('almond-milk,nuts'), cal: 130, p: 5, c: 8, f: 10, tags: ["Vitamin E"], notes: "Homemade ideal." },
-      { time: "Dinner", title: "Keerai Kootu + Phulka", desc: "Keerai kootu + 2 phulka + onion-tomato salad.", img: F('spinach,curry,roti'), cal: 420, p: 19, c: 58, f: 11, tags: ["Iron", "Folate"], notes: "Dal + greens kootu." },
-      { time: "Bedtime", title: "Warm Water", desc: "Plain warm water.", img: F('water'), cal: 0, p: 0, c: 0, f: 0, tags: ["Hydration"], notes: "Body temperature." }
-    ],
-    d15: [
-      { time: "Breakfast", title: "Mixed Millet Dosai + Egg", desc: "2 mixed millet dosai + tomato chutney + 1 egg.", img: F('dosa,millet,tamil'), badge: "Celebration", cal: 440, p: 20, c: 54, f: 15, tags: ["Mixed millets"], notes: "Varagu, samai, thinai blend." },
-      { time: "Mid-morning", title: "Seasonal Fruit", desc: "1 cup of any seasonal fruit.", img: F('fresh-fruit,bowl'), cal: 80, p: 1, c: 20, f: 0, tags: ["Seasonal"], notes: "Rotate fruit for micronutrient variety." },
-      { time: "Lunch", title: "Thali Platter", desc: "Red rice + sambar + rasam + 2 poriyal + curd + papad.", img: F('south-indian-thali'), badge: "Celebration", cal: 580, p: 24, c: 85, f: 14, tags: ["Complete"], notes: "Full traditional thali. Papad roasted, not fried." },
-      { time: "Snack", title: "Filter Coffee + Nuts", desc: "Unsweetened filter coffee + 5 almonds.", img: F('coffee,almonds'), cal: 120, p: 4, c: 6, f: 10, tags: ["Treat"], notes: "Half milk, no sugar. Only if coffee is tolerated." },
-      { time: "Dinner", title: "Vegetable Soup + Paneer", desc: "Clear vegetable soup + grilled paneer skewers.", img: F('paneer,soup'), cal: 400, p: 24, c: 22, f: 22, tags: ["Light"], notes: "Day 15 reset — light before starting cycle again." },
-      { time: "Bedtime", title: "Turmeric Milk", desc: "Anti-inflammatory close to the plan.", img: F('golden-milk'), cal: 80, p: 4, c: 8, f: 3, tags: ["Anti-inflammatory"], notes: "Celebrate completing 15 days." }
+      { time: "Early morning", title: "Methi Water", desc: "Soaked methi water.", img: F('water,fenugreek-seeds'), cal: 5, p: 0, c: 1, f: 0, tags: ["Insulin sensitivity"], notes: "Two weeks in. Repeat the cycle from Day 1 — or rotate." },
+      { time: "Breakfast", title: "Multigrain Paratha + Curd + Omelette", desc: "1 multigrain paratha + thick curd (½ cup) + 2-egg masala omelette.", img: F('roti,egg,curd'), badge: "Celebration", cal: 400, p: 24, c: 42, f: 14, tags: ["High protein"], notes: "Paratha rolled thin, 1 tsp oil. Masala omelette with onion, tomato, chilli." },
+      { time: "Mid-morning", title: "Papaya Bowl", desc: "1 cup ripe papaya cubes.", img: F('papaya,fruit'), cal: 60, p: 1, c: 15, f: 0, tags: ["Folate"], notes: "Ripe only." },
+      { time: "Lunch", title: "Varagu Veg Biryani + Egg", desc: "Light kodo millet veg biryani + raita + 1 boiled egg + cucumber salad.", img: F('biryani,quinoa,rice'), badge: "Celebration", cal: 490, p: 22, c: 72, f: 13, tags: ["Mixed millets"], notes: "Mild spices, plenty of vegetables, minimal oil. Day-14 reward." },
+      { time: "Evening snack", title: "Filter Coffee + Almonds", desc: "Unsweetened filter coffee (low milk) + 5 soaked almonds.", img: F('coffee,almonds'), cal: 130, p: 4, c: 6, f: 10, tags: ["Treat"], notes: "Half milk, no sugar. Skip if cycle is sensitive to caffeine." },
+      { time: "Dinner", title: "Keerai Sambar + Samai Rice", desc: "Keerai sambar + ¾ cup samai rice + pavakkai poriyal.", img: F('sambar,rice,greens'), cal: 380, p: 16, c: 60, f: 8, tags: ["Iron", "Insulin-friendly"], notes: "Bitter gourd closes the cycle on a PCOD-friendly note." },
+      { time: "Bedtime", title: "Chamomile Tea", desc: "Unsweetened chamomile, celebrate the cycle.", img: F('chamomile,herbal'), cal: 5, p: 0, c: 1, f: 0, tags: ["Calming"], notes: "14 days done. Step on the scale tomorrow morning." }
     ]
   };
 
   const powerFoods = [
-    { name: "Murungai Keerai", note: "Folate, iron, calcium.", img: F('drumstick-leaves,greens') },
+    { name: "Murungai Keerai", note: "Folate + iron — egg & hormone health.", img: F('drumstick-leaves,greens') },
+    { name: "Drumstick", note: "Anti-inflammatory, vitamin C.", img: F('vegetables,greens') },
     { name: "Methi Seeds", note: "Insulin sensitivity. 1 tsp soaked.", img: F('fenugreek-seeds,spices') },
-    { name: "Flax Seeds", note: "Omega-3 and fiber daily.", img: F('flax-seeds,seeds') },
-    { name: "Pumpkin Seeds", note: "Zinc and magnesium.", img: F('pumpkin-seeds,seeds') },
-    { name: "Whole Eggs", note: "Choline, B12, protein.", img: F('eggs,brown-eggs') },
-    { name: "Curd & Buttermilk", note: "Probiotics + protein.", img: F('yogurt,curd,bowl') },
-    { name: "Cinnamon", note: "Blood sugar regulation.", img: F('cinnamon,spice') },
-    { name: "Turmeric", note: "Anti-inflammatory.", img: F('turmeric,spice') },
-    { name: "Moong Sprouts", note: "Plant protein and folate.", img: F('mung-sprouts,sprouts') },
-    { name: "Gingelly Oil", note: "Clean cooking fat.", img: F('sesame-oil,sesame') }
+    { name: "Flax Seeds", note: "1 tbsp ground daily — estrogen balance.", img: F('flax-seeds,seeds') },
+    { name: "Pumpkin Seeds", note: "1 tbsp daily — zinc for egg quality.", img: F('pumpkin-seeds,seeds') },
+    { name: "Sesame & Gingelly Oil", note: "Calcium, magnesium, clean fat.", img: F('sesame-oil,sesame') },
+    { name: "Whole Eggs (2/day)", note: "Choline, B12, complete protein.", img: F('eggs,brown-eggs') },
+    { name: "Curd & Buttermilk", note: "Probiotics + gut health.", img: F('yogurt,curd,bowl') },
+    { name: "Cinnamon (Ceylon)", note: "¼ tsp/day — blood sugar.", img: F('cinnamon,spice') },
+    { name: "Turmeric + Pepper", note: "Anti-inflammatory duo.", img: F('turmeric,spice') }
   ];
 
-  const dayNames = { d1: "Day 1", d2: "Day 2", d3: "Day 3", d4: "Day 4", d5: "Day 5", d6: "Day 6", d7: "Day 7", d8: "Day 8", d9: "Day 9", d10: "Day 10", d11: "Day 11", d12: "Day 12", d13: "Day 13", d14: "Day 14", d15: "Day 15" };
-  const dayOrder = ["d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","d13","d14","d15"];
+  const dayNames = { d1: "Day 1 · Mon", d2: "Day 2 · Tue", d3: "Day 3 · Wed", d4: "Day 4 · Thu", d5: "Day 5 · Fri", d6: "Day 6 · Sat", d7: "Day 7 · Sun", d8: "Day 8 · Mon", d9: "Day 9 · Tue", d10: "Day 10 · Wed", d11: "Day 11 · Thu", d12: "Day 12 · Fri", d13: "Day 13 · Sat", d14: "Day 14 · Sun" };
+  const dayOrder = ["d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","d13","d14"];
 
   // ============ IMAGE WITH FALLBACK ============
   // Labeled gradient fallback when photo fails to load
